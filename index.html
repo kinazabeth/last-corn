@@ -576,6 +576,62 @@ textarea{width:100%;font-size:16px;user-select:text;-webkit-user-select:text}
 #mini[data-mode="slash"] .mhead{background:#241434;border-radius:4cqw;padding-left:3.5cqw}
 #mini.waiting #mClock{visibility:hidden}
 
+/* ６つの追加入力。コマンド欄は元の寸法を保持する */
+#mini[data-ended] #mArea{pointer-events:none}
+#mini:is([data-mode=alternate],[data-mode=dj]) .mhead{background:#291733;color:#fff;border-radius:5cqw;padding-left:3cqw}
+#mini:is([data-mode=alternate],[data-mode=dj]) .value{background:#62138c}
+#mini:is([data-mode=alternate],[data-mode=quiz],[data-mode=praise]) #mArea{grid-template-columns:repeat(2,minmax(0,1fr));gap:2cqw}
+.beatPad,.answer,.sideKey,#airStop,.praiseWord{border:var(--edge) solid var(--ink);position:relative;display:grid;place-items:center;border-radius:4cqw;box-shadow:0 .85cqw var(--ink)}
+.beatPad:active,.answer:active,.sideKey:active,#airStop:active,.praiseWord:active{translate:0 .55cqw;box-shadow:0 .25cqw var(--ink)}
+.beatPad{background:repeating-conic-gradient(#ffffff14 0 9deg,transparent 9deg 18deg),linear-gradient(#fe7931,#e5331f);box-shadow:inset 0 -2cqw #a6201b,inset 0 0 0 1cqw #ffb07c,0 1cqw var(--ink);color:white;align-content:center;gap:.75cqw;padding-bottom:1cqw}
+.beatPad:before,.beatPad:after{content:"♪";position:absolute;top:10%;font-size:8cqw;color:#ffe68a;rotate:-17deg;left:7%;text-shadow:0 .7cqw #9e2a16}
+.beatPad:after{content:"♫";left:auto;right:7%;rotate:12deg}
+.beatPad.onBeat{box-shadow:inset 0 0 0 2.2cqw #fff052,inset 0 0 0 3cqw #ffb522,0 1cqw var(--ink)}
+.beatCount{background:#541c14;padding:.7cqw 4cqw;font-size:3.6cqw;border-radius:5cqw}
+.beatPad strong{font:bold italic 11cqw/1.14 Arial,sans-serif;letter-spacing:.02em;-webkit-text-stroke:1.4cqw var(--ink);paint-order:stroke fill;text-shadow:0 .85cqw var(--ink)}
+.beatPad[data-grade] strong{font-size:9cqw;line-height:1.38}
+.beatPad[data-grade=PERFECT] strong{color:#fff363}
+.beatPad[data-grade=GOOD] strong{color:#90ffde}
+.beatDots{display:flex;gap:1.4cqw}
+.beatDots i{width:5.6cqw;height:3.3cqw;background:#782e25;border:.6cqw solid #451c12;border-radius:2cqw}
+.beatDots .PERFECT{background:#ffe523}.beatDots .GOOD{background:#56ffd2}.beatDots .MISS{background:linear-gradient(135deg,#724957 41%,white 42% 58%,#724957 59%)}
+#airStop{background:radial-gradient(#b9e6ed 12%,transparent 14%) 0 0/2.8cqw 2.8cqw,#edfcff;box-shadow:inset 0 -1.4cqw #83d5fb,0 .9cqw var(--ink);align-content:center;gap:2cqw;padding-bottom:1.1cqw}
+.airEnds,.airTube{width:88%;display:flex;justify-content:space-between}
+.airEnds i{font-style:normal;font-size:3.6cqw;color:#225797}
+.airEnds i+i{color:#b42624}
+.airTube{position:relative;height:9.5cqw;background:repeating-linear-gradient(120deg,#fff3 0 2cqw,transparent 2cqw 4cqw),linear-gradient(to right,#529fff var(--goal),#ff6651 var(--goal));border:var(--edge) solid var(--ink);border-radius:1.9cqw}
+.goal{position:absolute;left:calc(var(--goal) - 11.5%);width:23%;height:100%;display:grid;place-items:center;background:#56ec86;border-inline:.55cqw solid var(--ink);font-size:5cqw}
+.needle{position:absolute;top:-26%;height:152%;width:1.6cqw;transform:translateX(-50%);background:white;border:.43cqw solid var(--ink);border-radius:1cqw;box-shadow:0 .5cqw var(--ink)}
+.needle:before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:-3.6cqw;border-inline:2.7cqw solid transparent;border-top:4cqw solid var(--ink)}
+#airStop strong{font-size:5.2cqw;margin-top:1cqw;letter-spacing:.04em}
+#mini[data-mode=quiz] #mArea{grid-template-rows:1fr 1fr}
+.answer{font-size:7.7cqw;line-height:1;background:linear-gradient(#fffef8,#fff1c5);box-shadow:inset 0 -1cqw #f4d699,0 .9cqw var(--ink)}
+.answer small{position:absolute;left:6%;top:18%;font:900 3.3cqw/1.5 Arial,sans-serif;width:5cqw;border-radius:50%;background:#392235;color:white}
+.answer.right{background:#a2f5bc;box-shadow:inset 0 -1cqw #4cc592,0 .9cqw var(--ink)}
+.answer.incorrect{background:#ff9a96;box-shadow:inset 0 -1cqw #df6b70,0 .9cqw var(--ink)}
+.answer.muted{opacity:.62}
+#mini[data-mode=praise] #mArea{grid-template-rows:repeat(3,1fr);gap:2cqw 6cqw;padding:0 3cqw}
+.praiseWord{background:linear-gradient(#fff,#ffdee9);border-radius:8cqw;font-size:4.3cqw;line-height:1;animation:floatWord var(--float) ease-in-out var(--lag) infinite alternate}
+.praiseWord:nth-child(3n){background:linear-gradient(#fff,#d4eaff)}
+.praiseWord:nth-child(3n+1){background:linear-gradient(#fff,#fff6ab)}
+.praiseWord[data-used],#mini[data-ended] .praiseWord{animation-play-state:paused}
+.praiseWord.sweet{color:#ac0a54;background:#ffc6e0;box-shadow:inset 0 -1cqw #ff86bc,0 .8cqw var(--ink)}
+.praiseWord.blunt{color:#6b181e;background:#ff9a96;box-shadow:inset 0 -1cqw #df6b70,0 .9cqw var(--ink);text-decoration:line-through}
+@keyframes floatWord{from{transform:translate(-6%,-2%) rotate(var(--tilt))}to{transform:translate(6%,2%) rotate(calc(-1 * var(--tilt)))}}
+#mini[data-mode=dj] #mArea{grid-template-columns:1fr 16% 1fr;grid-template-rows:minmax(0,1fr);background:repeating-linear-gradient(140deg,#ffffff0a 0 2cqw,transparent 2cqw 6cqw),#241539;box-shadow:inset 0 -1.3cqw #130f22,0 .85cqw #150b1c;border:var(--edge) solid #180e2b;border-radius:4cqw;align-items:center;padding:1cqw}
+.deck{width:100%;height:100%;position:relative;cursor:grab}
+.deck:active{cursor:grabbing;filter:brightness(1.28)}
+.deck svg{position:absolute;inset:0}
+.mixer{align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;color:#fff;font:bold italic 4.2cqw/1 Arial,sans-serif}
+.mixer span{font-size:6cqw;color:#ffe163}
+.eq{height:42%;display:flex;align-items:flex-end;width:90%;gap:.7cqw}
+.eq i{flex:1;height:var(--h);background:repeating-linear-gradient(0deg,transparent 0 1.15cqw,#281739 1.15cqw 1.65cqw),linear-gradient(#ff5289,#fff078,#4cffe2)}
+.sideKey{background:repeating-conic-gradient(#fff1 0 12deg,transparent 12deg 24deg),#583698;align-content:center;color:#fff;box-shadow:inset 0 -1.6cqw #301747,0 .9cqw var(--ink);font-size:6cqw;gap:1cqw;line-height:1}
+.sideKey svg{width:59%;height:13cqw}
+.sideKey+.sideKey svg{transform:scaleX(-1)}
+.sideKey.nextSide{background:repeating-conic-gradient(#ffffff40 0 12deg,transparent 12deg 24deg),#ffb918;box-shadow:inset 0 -1.6cqw #ea6723,0 .9cqw var(--ink);color:var(--ink)}
+#mini[data-ended] .sideKey{filter:saturate(.7)}
+
 </style>
 </head>
 <body>
@@ -733,12 +789,19 @@ textarea{width:100%;font-size:16px;user-select:text;-webkit-user-select:text}
  <p>👊 <strong>物理</strong> で揺さぶる。振るときは連打、叩くときは黄色を狙え！<br>💬 <strong>会話</strong> で心を動かす。セリフか缶をタップして進めよう。<br>⚡ <strong>カオス</strong> で一発逆転を狙う。</p>
  <p>黄色い技はチャンス！ ご機嫌と場のイベントで威力が変わるぞ。「✨?」は未発見のコンボ、「🔥」は発見済み。</p>
  <p>直近３手は見切られるぞ。同じ技を３回、または２技を交互に４回使うと、最大４ダメージ！</p>
- <details><summary>５つの技の操作方法</summary>
+ <details><summary>全12技の操作方法</summary>
  <ul id="miniHelp">
+ <li>🥫 <strong>振る</strong>　８回まで連打！</li>
  <li>✋ <strong>底を叩く</strong>　黄色いマスを追いかけてタップ。コーンの顔は２回分！ 最大８回分。</li>
+ <li>🥢 <strong>箸を１本入れる</strong>　予告の２拍に続いて、黄色い縁に合わせて４回タップ。派生技では６回。全拍成功で半分以上が PERFECT なら＋２。</li>
+ <li>💨 <strong>息を吹き込む</strong>　針が緑に入ったらタップ！ 中心に近いほど高得点。</li>
+ <li>📈 <strong>論理的に説く</strong>　会話の後、空欄にぴったりの一文字を４択から選ぼう。</li>
  <li>🙇 <strong>謝る</strong>　会話の後、長押しで頭を下げよう。土下座で＋２。下げすぎると……？</li>
+ <li>💖 <strong>褒めちぎる</strong>　会話の後、飛び交う言葉からほめ言葉を３つ選べ！ ノーミスなら＋２。</li>
  <li>💔 <strong>回想と決別</strong>　会話の後、長押しで手をつなぎ、指を離してお別れ。最大＋２。</li>
  <li>🎰 <strong>激アツ演出</strong>　赤い PUSH を押して運試し。強く押しても当選確率は同じ。</li>
+ <li>🎵 <strong>勝手にバウンド</strong>　左右どちらかのレコードを指でこすろう。フロアを100％まで盛り上げろ！</li>
+ <li>⚡ <strong>倍速シェイク</strong>　左右を交互にタップ。９回以上で＋２。</li>
  <li>⚔️ <strong>必殺・一粒斬</strong>　「斬」の合図で下のボタンをタップ！ 0.2秒以内で＋２、0.4秒以内で＋１。</li>
  </ul><p>操作の時間が切れても技は発動するよ。ダメージ上限はそのまま。</p></details>
  <details><summary>ご機嫌とダメージのしくみ</summary><div id="moodHelp"></div>
@@ -1593,7 +1656,325 @@ function mascot(size=1,x=0,y=0){
  return `<g transform="translate(${x} ${y}) scale(${size})"><use href="#kernel"/></g>`;
 }
 const shakeFrames=['translateY(0)','translateY(-17%) rotate(-16deg)','translateY(9%) rotate(15deg)','translateY(0)'];
+// 追加６種のミニ操作。ボーナスは既存のダメージ上限の内側に加算する。
+function mixUp(items){
+ const out=items.slice();
+ for(let i=out.length-1;i>0;i--){
+  const j=Math.floor(rand(0,i+1));
+  [out[i],out[j]]=[out[j],out[i]];
+ }
+ return out;
+}
+async function miniResult(points,grade,quip,ms=850){
+ const head=mini.querySelector('.mhead');
+ head.firstElementChild.textContent=grade;
+ head.lastElementChild.textContent=points?'追加 ＋'+points:'追加なし';
+ if(quip)reaction(quip);
+ if(points===2){burst(18,'star');chime([784,988,1318],.07,'triangle')}
+ else if(points===1)tone(740,.16,.07,'triangle',990);
+ else tone(212,.28,.05,'triangle',98);
+ await realWait(ms);
+ closeMini();
+ return points;
+}
+
+// 缶の振りと拍の音は合図。打撃・採点は実際に押した時点で返す。
+async function canBeat(pivot,stick,can,combo){
+ const beat=game.speed===2?410:555, total=combo?6:4;
+ const lead=2,windowMs=beat*.41;
+ const pad=`<button class="beatPad" aria-label="拍に合わせてタップ">
+ <span class="beatCount">あと２拍</span><strong>TAP</strong>
+ <span class="beatDots">${repeatArt(total,()=>'<i></i>')}</span></button>`;
+ say('予告の２拍を聞いて、続けて'+total+'回！ ボタンの縁が黄色くなったらタップ。','缶底リズム部');
+ let hits=0,perfect=0;
+ await miniRound('beat','缶と一緒に叩け！','0 / '+total,pad,(lead+total-1)*beat+windowMs+12,ui=>{
+  const pad=ui.button,count=pad.querySelector('.beatCount'),face=pad.querySelector('strong');
+  const dots=[...pad.querySelectorAll('i')];
+  const start=performance.now();
+  let recent=-1,lastTap=-Infinity,feedbackUntil=0;
+  const grade=(i,text,now)=>{
+   dots[i].className=text;
+   if(text!=='MISS')hits++;
+   if(text==='PERFECT')perfect++;
+   face.textContent=text;
+   pad.dataset.grade=text;
+   feedbackUntil=now+beat*.58;
+   ui.value.textContent=hits+' / '+total;
+  };
+  function advance(now){
+   const elapsed=now-start,idx=Math.floor(elapsed/beat),i=idx-lead;
+   if(idx!==recent&&i<total){
+    recent=idx;
+    count.textContent=i<0?'あと'+(lead-idx)+'拍':(i+1)+' 拍目';
+    const dir=idx%2?1:-1;
+    tone(i<0?430:565,.13,.055,'sine',300);
+    motion(can,['rotate(0deg)','rotate('+(dir*9)+'deg)','rotate(0deg)'],beat*game.speed);
+   }
+   for(let j=0;j<total;j++){
+    if(!dots[j].className&&elapsed>(j+lead)*beat+windowMs)grade(j,'MISS',now);
+   }
+   pad.classList.toggle('onBeat',i>=0&&i<total&&elapsed%beat<beat*.4);
+   if(now>feedbackUntil&&!dots[total-1].className){
+    const cue=i<0?'準備！':'TAP';
+    if(face.textContent!==cue)face.textContent=cue;
+    delete pad.dataset.grade;
+   }
+  }
+  ui.tick=advance;
+  ui.press(pad,()=>{
+   const now=performance.now(),dt=now-start;
+   const i=Math.round(dt/beat)-lead;
+   const offset=Math.abs(dt-(i+lead)*beat);
+   if(now-lastTap<beat*.48)return;
+   lastTap=now;
+   advance(now);
+   motion(pivot,['rotate(28deg)','rotate(-44deg)','rotate(28deg)'],255*game.speed);
+   motion(stick,['scaleY(1)','scaleY(.56)','scaleY(1)'],215*game.speed);
+   tone(880,.145,.075,'triangle',405);
+   if(i<0||i>=total||offset>windowMs||dots[i].className)return;
+   const g=offset<=beat*.19?'PERFECT':'GOOD';
+   grade(i,g,now);
+   tone(g==='PERFECT'?1320:988,.16,.04,'sine',745);
+   burst(combo?10:5,'star');
+  });
+  ui.expire=()=>{
+   const now=performance.now();
+   dots.forEach((d,i)=>{if(!d.className)grade(i,'MISS',now)});
+   pad.classList.remove('onBeat');
+   ui.finish();
+  };
+ });
+ const bonus=hits===total&&perfect>=Math.ceil(total/2)?2:hits>=total/2?1:0;
+ return miniResult(bonus,hits+' HIT　完璧 '+perfect,hits===0?'箸の持ち方から教えようか？':hits===total?'缶で食っていけるよ。':'お箸で拍手しないで。');
+}
+
+async function blowGauge(){
+ const center=choice([.55,.63,.71]),radius=.115;
+ const travel=game.speed===2?810:1140;
+ const html=`<button id="airStop" aria-label="ゲージを止める">
+ <span class="airEnds"><i>弱</i><i>強</i></span>
+ <span class="airTube" style="--goal:${center*100}%">
+ <span class="goal"><b>◎</b></span><span class="needle"></span></span>
+ <strong>ストップ！</strong></button>`;
+ say('緑のゾーンで止めろ！ 真ん中の「◎」がちょうどいい息加減。','肺活量テスト');
+ const value=await miniRound('air','緑でストップ！','息をためろ',html,travel*3.2,ui=>{
+  const arrow=mini.querySelector('.needle'),start=performance.now();
+  function position(t){
+   const n=1-Math.abs(1-((t-start)/travel)%2);
+   return calm?Math.round(n*24)/24:n;
+  }
+  function paint(t){
+   const x=position(t);
+   arrow.style.left=(100*x)+'%';
+   if(!calm)actor.querySelector('svg').style.transform='scale('+(1+.105*x)+','+(1-.055*x)+')';
+   return x;
+  }
+  // 入力処理が遅れても、画面に最後に描いた位置で止める。
+  let visible=0;
+  ui.tick=t=>{visible=paint(t)};
+  ui.press(ui.button,()=>ui.finish(visible));
+  ui.expire=()=>ui.finish(-1);
+ });
+ actor.querySelector('svg').style.removeProperty('transform');
+ const diff=Math.abs(value-center);
+ const bonus=diff<=.042?2:diff<=radius?1:0;
+ const [label,quip]=value<0?['息切れ','呼吸は忘れないで。']:bonus===2?['ど真ん中！','缶内に台風の目が！']:bonus===1?['適量！','春が来た。']:value<center?['弱すぎる…','そよ風だね。']:['吹きすぎ！','前髪、黄色くなったよ。'];
+ $('#airStop strong').textContent=label;
+ if(value<0)mini.querySelector('.needle').hidden=true;
+ return {bonus,quip,label};
+}
+
+const grammar=[
+ ['コーンが缶の底＿張り付いている。','に','をがの','接着剤は使ってません。'],
+ ['最後の一粒＿取り出せ！','を','がへの','目的語にも人権を。'],
+ ['コーン＿目が合った。','と','をがへ','こっち見んな。'],
+ ['缶＿中に一粒だけ残った。','の','がをで','家賃は払ってる。'],
+ ['箸＿一本だけ貸してください。','を','がにで','もう一本は？'],
+ ['缶の奥からコーン＿声が聞こえる。','の','をがへ','聞こえてたの！？'],
+ ['この一粒＿名前をつけた。','に','をでが','命名、つぶ太郎。'],
+ ['缶＿ふたが開いた。','の','をへに','開放感がすごい。'],
+ ['粒＿粒の間に友情が芽生えた。','と','をがで','相方は先に飲まれた。'],
+ ['コーンが自販機＿向かって叫んだ。','に','をのが','返品はお断り！']
+];
+let previousQuestion;
+async function grammarQuiz(){
+ const q=choice(grammar.filter(a=>a!==previousQuestion));
+ previousQuestion=q;
+ const [sentence,key,others,quip]=q;
+ const opts=mixUp([key,...others]);
+ const html=opts.map((s,i)=>`<button class="answer"><small>${'ABCD'[i]}</small>${s}</button>`).join('');
+ say(sentence.replace('＿','（　）'),'空欄に入るのは？');
+ const answer=await miniRound('quiz','正しい一文字は？','４択',html,game.speed===2?6000:8000,ui=>{
+  mini.querySelectorAll('button').forEach((b,i)=>ui.press(b,()=>ui.finish(opts[i])));
+  ui.expire=()=>ui.finish(null);
+ });
+ const ok=answer===key;
+ mini.querySelectorAll('button').forEach((b,i)=>{
+  b.classList.add(opts[i]===key?'right':opts[i]===answer?'incorrect':'muted');
+ });
+ say(sentence.replace('＿','【'+key+'】'),'正解は「'+key+'」');
+ return miniResult(ok?2:0,ok?'論破成功！':answer?'逆に論破された':'時間切れ',ok?quip:answer?'まず日本語から教えようか？':'黙秘権、使うんだ。',1170);
+}
+
+const compliments=['天才！','かわいい！','最高！','かっこいい','尊い！','イケ粒！','立派！','大好き！','美しい！','輝いてる！','すてき！','満点！'];
+const distractions=['穀物','黄色い','缶詰向き','まあまあ','食べられる','残り物','ふつう','つぶ入り','原材料','加熱済み','小さい','１粒'];
+async function wordCatch(){
+ let hits=0,miss=0;
+ const words=mixUp([...mixUp(compliments).slice(0,3),...mixUp(distractions).slice(0,3)]);
+ const html=words.map((word,i)=>`<button class="praiseWord" style="--float:${rand(1.25,1.98).toFixed(2)}s;--lag:-${rand(0,1.6).toFixed(2)}s;--tilt:${i%2?2:-2}deg">${word}</button>`).join('');
+ say('ほめ言葉を３つ選べ！ ただの事実には、びくともしないぞ。','粒の自己肯定感');
+ await miniRound('praise','ほめ言葉を探せ！','0 / 3',html,game.speed===2?3350:4600,ui=>{
+  mini.querySelectorAll('button').forEach((b,i)=>ui.press(b,()=>{
+   if(b.dataset.used)return;
+   b.dataset.used='1';
+   if(compliments.includes(words[i])){
+    hits++;b.classList.add('sweet');b.textContent='♥ '+words[i];
+    ui.value.textContent=hits+' / 3';
+    reaction(['え、僕？','もっと言って。','録音していい？'][hits-1]);
+    tone(535+125*hits,.24,.083,'triangle',880+95*hits);
+    bob();burst(9,'star',b);
+    overlay(`<g fill="#ff477b" stroke="#fff" stroke-width="2">${repeatArt(hits,(j)=>`<path transform="translate(${[-74,72,54][j]} ${[-27,24,-60][j]}) rotate(${j%2?15:-15})" d="M0 15C-36 -7 -10 -21 0 -9C10 -21 36 -7 0 15Z"/>`)}</g>`);
+   }else{
+    miss++;b.classList.add('blunt');tone(205,.19,.06,'triangle',81);
+    reaction('それ、ほめてる？');
+   }
+   if(hits===3)ui.finish();
+  }));
+ });
+ const bonus=hits===3&&!miss?2:hits>=2?1:0;
+ return miniResult(bonus,hits===3?'全肯定！':hits+' 粒ぶんの愛',hits===3?'今日からここに住む。':hits?'もうひと声！':'いいところ、ひとつもない？');
+}
+
+// ２枚のレコードはどちらから触ってもよい。移動距離を盤の幅で正規化する。
+function turntable(i){
+ const neon=i?'#ff549e':'#5cf6ed';
+ return `<button class="deck" aria-label="${i?'右':'左'}のレコードをこする">
+ <svg viewBox="0 0 140 140" aria-hidden="true">
+ <circle cx="70" cy="73" r="65" stroke="#160e23" stroke-width="5" fill="#6b5989"/>
+ <circle cx="70" cy="70" r="63" fill="#20172f" stroke="${neon}" stroke-width="5"/>
+ <circle cx="70" cy="70" r="57" fill="#130f21" stroke="#faf2ff" stroke-dasharray="1 4" stroke-width="2"/>
+ <g class="vinyl" stroke="#594875" fill="none">
+ ${repeatArt(7,j=>`<circle cx="70" cy="70" r="${30+j*3.9}"/>`)}
+ <path d="M70 70L32 31Q46 16 67 16L70 70L108 109Q96 123 73 124Z" fill="#ffffff38" stroke="none"/>
+ <path d="M70 70L23 43L27 37ZM70 70L117 97L113 103Z" fill="#ffffff60" stroke="none"/>
+ <circle cx="70" cy="70" r="26" fill="${neon}" stroke="#fff" stroke-width="2"/>
+ <path d="M70 46V35" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="70" cy="70" r="7" fill="#211833" stroke="#fff" stroke-width="2"/>
+ </g>
+ <path d="M123 15V47L111 68" stroke="#120e22" stroke-width="9" stroke-linecap="round" fill="none"/>
+ <path d="M123 15V47L111 68" stroke="#ded2eb" stroke-width="4" fill="none"/>
+ <circle cx="123" cy="15" r="9" fill="#c1afd2" stroke="#120e22" stroke-width="3"/>
+ <path d="M114 57L122 61L113 77L104 72Z" stroke="#120e22" stroke-width="2" fill="${neon}"/>
+ </svg></button>`;
+}
+async function djSet(){
+ const mixer=`<div class="mixer"><b>DJ</b><div class="eq">${repeatArt(5,i=>`<i style="--h:${[36,64,93,64,36][i]}%"></i>`)}</div><span>↔</span></div>`;
+ let energy=0,scratches=0;
+ say('缶が勝手に踊ってる！ 左右どちらかのレコードを指でこすれ！','現場のＤＪ');
+ overlay(`<g transform="translate(-76 -67)" stroke="${ink}" stroke-width="3">
+ <path d="M0 -19V-62"/><circle r="20" fill="#6ae9ff"/>
+ <path d="M-18 -8H18M-18 8H18M-20 0H20M0 -20V20M-6 -19Q-19 0 -6 19M6 -19Q19 0 6 19" stroke="#3c3370" stroke-width="2" fill="none"/>
+ ${star(17,-10,.44,'white')}${star(-16,12,.35)}</g>`);
+ await miniRound('dj','レコードをこすれ！','0%',turntable(0)+mixer+turntable(1),game.speed===2?2350:3500,ui=>{
+  const start=performance.now(),decks=[...mini.querySelectorAll('.deck')],wheels=decks.map(d=>d.querySelector('.vinyl'));
+  const angles=[0,0],beat=244;
+  let last=-1,lastSound=-Infinity,lastJump=-Infinity;
+  function pump(amount,side,dir){
+   const now=performance.now();
+   angles[side]+=dir*amount*12;
+   energy=Math.min(100,energy+amount);
+   ui.value.textContent=Math.floor(energy)+'%';
+   if(now-lastSound>68){
+    lastSound=now;scratches++;
+    const pitch=side?1.24:1;
+    tone((dir>0?265:850)*pitch,.112,.058,'triangle',(dir>0?970:182)*pitch);
+    tone(dir>0?134:410,.087,.06,'sine',dir>0?580:92);
+    if(scratches%3===1)burst(7,'star');
+   }
+   if(now-lastJump>158){lastJump=now;jump(side?1:-1,1+energy/200)}
+   if(energy>=100)ui.finish();
+  }
+  function jump(side,scale){
+   animateCan(['translateY(6%) scale(1.14,.84)',`translate(${side*18}%,${-19*scale}%) rotate(${side*19}deg)`,'translateY(5%) scale(1.14,.85)'],190*game.speed);
+  }
+  decks.forEach((d,i)=>{
+   let active=null,x,y,width;
+   ui.on(d,'pointerdown',e=>{
+    if(e.button!==0||active!==null)return;
+    e.preventDefault();active=e.pointerId;x=e.clientX;y=e.clientY;width=d.getBoundingClientRect().width;
+    if(e.isTrusted&&d.hasPointerCapture?.(active)===false)d.setPointerCapture(active);
+    pump(5,i,i?-1:1);
+   });
+   ui.on(d,'pointermove',e=>{
+    if(active!==e.pointerId)return;
+    const dx=e.clientX-x,dy=e.clientY-y;
+    if(Math.hypot(dx,dy)<1.3)return;
+    x=e.clientX;y=e.clientY;
+    pump(Math.min(27,Math.hypot(dx,dy)/width*29),i,Math.sign(Math.abs(dx)>Math.abs(dy)?dx:dy));
+   });
+   for(const kind of ['pointerup','pointercancel','lostpointercapture'])ui.on(d,kind,e=>{if(e.pointerId===active)active=null});
+   ui.on(d,'click',e=>{if(e.detail===0)pump(10,i,i?-1:1)});
+  });
+  const meters=[...mini.querySelectorAll('.eq i')];
+  ui.tick=now=>{
+   const t=now-start,n=Math.floor(t/beat);
+   if(n!==last){
+    last=n;if(now-lastJump>130)jump(n%2?1:-1,1);
+    tone(145,.15,.128,'sine',38);
+    if(n%2===0)burst(7);
+   }
+   if(!calm){
+    wheels.forEach((w,i)=>w.setAttribute('transform',`rotate(${angles[i]+t*.095} 70 70)`));
+    meters.forEach((m,i)=>m.style.height=(22+energy*.38+38*Math.abs(Math.sin(t*.009+i)))+'%');
+   }
+  };
+ });
+ return miniResult(energy>=100?2:energy>=48?1:0,energy>=100?'満員御礼！':'フロア '+Math.floor(energy)+'%',energy>=100?'アンコーン！':'客、僕しかいないよ。');
+}
+
+async function doubleShake(){
+ let hits=0;
+ const arrow=`<svg viewBox="0 0 100 55" stroke-linejoin="round" stroke-width="4" stroke="${ink}" fill="#fffceb">
+ <path d="M42 4L8 28L42 51V38H65V17H42Z"/><path d="M75 17H89V38H75Z"/></svg>`;
+ say('左、右、左、右！ 交互に押すほど缶が加速するぞ！','倍速シェイク');
+ await miniRound('alternate','左右交互にタップ！','0 / 10',`<button class="sideKey nextSide">${arrow}左</button><button class="sideKey">${arrow}右</button>`,game.speed===2?2300:3200,ui=>{
+  let next=0;
+  const buttons=[...mini.querySelectorAll('button')];
+  const echo=product(game.can,true);
+  overlay(`<g opacity=".29" id="echoLeft" transform="translate(-43 0)">${echo}</g><g opacity=".29" id="echoRight" transform="translate(43 0)">${echo}</g>`);
+  extra.style.opacity='0';
+  function press(i){
+   if(next!==i&&hits>0){
+    tone(140,.1,.04,'triangle',80);
+    motion(buttons[next],['scale(1)','scale(1.08)','scale(1)'],175);return;
+   }
+   next=1-i;
+   hits++;
+   ui.value.textContent=hits+' / 10';
+   buttons.forEach((b,j)=>b.classList.toggle('nextSide',j===next));
+   const side=i?1:-1;
+   const duration=(245-hits*12)*game.speed;
+   animateCan(['none',`translateX(${side*(14+hits*1.6)}%) rotate(${side*(14+hits)}deg)`,'none'],duration);
+   if(hits>=5&&!calm){
+    motion(extra,[{opacity:0},{opacity:.9},{opacity:0}],duration);
+   }
+   burst(4+hits,'laser');burst(3+hits,'star');
+   impact();tone(380+hits*85,.135,.05,'triangle',112);
+   if(hits===10)ui.finish();
+  }
+  buttons.forEach((b,i)=>{
+   ui.on(b,'pointerdown',e=>{if(e.button===0){e.preventDefault();press(i)}});
+   ui.on(b,'click',e=>{if(e.detail===0)press(i)});
+  });
+ });
+ extra.innerHTML='';extra.style.removeProperty('opacity');
+ burst(22,'laser');impact(true);animateCan(shakeFrames,115,4);
+ if(hits>=8)flash('#ffe782');
+ return miniResult(hits>=9?2:hits>=5?1:0,hits+' シェイク',hits>=9?'畑が２つ見える。':'右と左、合ってる？');
+}
+
 async function stir(combo){
+ quiet=true;
  // 缶と同じ座標系で、プルタブの穴を支点に回す。
  actor.classList.add('stir');
  const angle=[-9,8,-8][game.can];
@@ -1611,15 +1992,11 @@ async function stir(combo){
  pivot.style.transform='rotate(28deg)';
  motion(stick,[{transform:'translateY(-34px)',opacity:0},{transform:'translateY(-18px)',opacity:1},{transform:'translateY(0)',opacity:1}],430);
  tone(900,.52,.065,'sine',150);await pause(430);impact();burst(8,'star');
- const n=combo?6:4;
- motion(pivot,['rotate(28deg)','rotate(-42deg)','rotate(28deg)'],320,n);
- motion(stick,['scaleY(1)','scaleY(.64)','scaleY(.97)','scaleY(.7)','scaleY(1)'],320,n);
- motion(can,['rotate(0)','rotate(-6deg)','rotate(5deg)','rotate(0)'],320,n);
- for(let i=0;i<n;i++){
-  chime([990,660,440],.085,'triangle');tone(745,.082,.04,'sine',283);
-  if(combo)burst(9,'star');await pause(320);
+ try{
+  return await canBeat(pivot,stick,can,combo);
+ }finally{
+  $('#stickPair')?.remove();actor.classList.remove('stir');quiet=false;
  }
- $('#stickPair').remove();actor.classList.remove('stir');
 }
 function comboStart(c){
  if(unlock(recipeKey(c)))freshRecipes++;
@@ -2005,13 +2382,15 @@ async function physical(id,combo){
   impact();if(taps===8)banner('連打完了！');else banner('');
   await pause(620);
  }else if(id===2){
-  await stir(combo);
+  return stir(combo);
  }else{
+  const {bonus,quip,label}=await blowGauge();
   overlay('<path d="M-120 -132Q-20 -131 -8 -76M-91 -145Q-25 -147 4 -81M-126 -114Q-44 -116 -20 -78" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" style="filter:drop-shadow(2px 2px #48aceb)"/>');
-  tone(1,1.42,.13,'noise');
-  motion(extra,[{opacity:0,transform:'translate(-14%,-9%)'},{opacity:1,transform:'none'}],490,3);
-  animateCan(['scale(1)','scale(1.23,.95)','scale(1.25,.95)','scale(.94,1.12)','scale(1)'],1540);
-  await pause(1250);tone(120,.37,.085,'sawtooth',51);await pause(360);
+  tone(1,.85,.13,'noise');
+  motion(extra,[{opacity:0,transform:'translate(-14%,-9%)'},{opacity:1,transform:'none'}],300,3);
+  animateCan(['scale(1)','scale(1.23,.95)','scale(1.25,.95)','scale(.94,1.12)','scale(1)'],880);
+  tone(120,.28,.06,'triangle',51,.38/game.speed);
+  return miniResult(bonus,label,quip,970);
  }
  extra.innerHTML='';banner('');
 }
@@ -2040,7 +2419,9 @@ async function mental(id,combo){
   }
  }
  extra.innerHTML='';await pause(180);
- return id===5||memory?holdAction(memory):0;
+ if(id===4)return grammarQuiz();
+ if(id===6)return wordCatch();
+ return holdAction(memory);
 }
 async function chaos(id,combo){
  let bonus=0;
@@ -2057,22 +2438,9 @@ async function chaos(id,combo){
   await pause(720);jitter(false);rush=false;
   banner('');world.classList.remove('chaos');await pushChance();
  }else if(id===9){
-  say('誰も触っていない。缶が自力で踊り始めた。','現場のＤＪ');
-  const beat=244;
-  for(let i=0;i<10;i++){
-   const x=i%2?-1:1;
-   animateCan(['translateY(7%) scale(1.16,.82)',`translate(${x*22}%,-24%) rotate(${x*21}deg)`,'translateY(7%) scale(1.16,.82)'],beat);
-   tone(145,.17,.18,'sine',38);
-   if(i%2===0){burst(14);banner(['ドッ','ドッ','ドッ','ドッ','缶！'][i/2])}else banner('');
-   await pause(beat);
-  }
+  bonus=await djSet();
  }else if(id===10){
-  jitter();animateCan(shakeFrames,110,18);
-  for(let i=0;i<6;i++){
-   burst(9,'laser');burst(20);impact(true);tone(1840,.26,.07,'sawtooth',66);
-   if(i===0||i===4)flash('#ffe642');
-   banner(i%2?'×２':'超倍速！');await pause(330);
-  }
+  bonus=await doubleShake();
  }else{
   world.classList.add('dark');
   tone(54,1.45,.145,'sawtooth',126);
@@ -2128,7 +2496,7 @@ async function attack(id){
   if(id>=2)await reveal(combo);
  }else if(id>=2)await pause(350);
  let bonus=0;
- if(id<4)await physical(id,combo);
+ if(id<4)bonus=(await physical(id,combo))??0;
  else if(id<8)bonus=await mental(id,combo);
  else bonus=await chaos(id,combo);
  const {loss,lucky}=resolveMove(game,id,plan,taps,bonus);
