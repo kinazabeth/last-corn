@@ -139,8 +139,6 @@ h1{width:91%;margin:0;position:relative}
  .keys{row-gap:3.3cqw;margin-top:4cqw}
 }
 @media(max-width:359px){.row{letter-spacing:-.04em}.status{font-size:3.4cqw}}
-#rapid{position:absolute;bottom:5%;min-width:62%;padding:2.3cqw;font-size:5cqw;background:linear-gradient(to right,#ffca20 var(--pct,0%),#fff 0);border:var(--edge) solid;border-radius:90px;box-shadow:0 4px}
-#rapid:active{scale:.97}
 #damage,#cut{position:absolute;text-align:center;pointer-events:none;white-space:nowrap;line-height:1.15;font-size:14cqw;letter-spacing:-.03em;-webkit-text-stroke:.13em var(--ink);paint-order:stroke fill;color:#ff3c20;filter:drop-shadow(0 .045em var(--ink)) drop-shadow(0 0 2px white)}
 #damage{right:3%;top:10%;transform:rotate(9deg)}
 #cut{transform:rotate(-8deg);color:white}
@@ -317,7 +315,8 @@ textarea{width:100%;font-size:16px;user-select:text;-webkit-user-select:text}
 #commands.lock{filter:none;opacity:1}
 #commands.lock .keys,#commands.lock .tabs{opacity:.62;filter:saturate(.45)}
 #commands.tapping .keys,#commands.tapping .tabs{visibility:hidden}
-#rapid{position:absolute;inset:0;width:100%;height:100%;border-radius:5cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3cqw;background:linear-gradient(110deg,#fff3 30%,transparent 30% 40%,#fff3 40% 55%,transparent 55%),linear-gradient(to right,#ffcc23 var(--pct,0%),#fff8d5 0);box-shadow:inset 0 -1.4cqw #eead33,0 4px var(--ink);font-size:6.8cqw;touch-action:manipulation}
+#rapid{position:absolute;inset:0;min-width:62%;padding:2.3cqw;border:var(--edge) solid;width:100%;height:100%;border-radius:5cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3cqw;background:linear-gradient(110deg,#fff3 30%,transparent 30% 40%,#fff3 40% 55%,transparent 55%),linear-gradient(to right,#ffcc23 var(--pct,0%),#fff8d5 0);box-shadow:inset 0 -1.4cqw #eead33,0 4px var(--ink);font-size:6.8cqw;touch-action:manipulation}
+#rapid:active{scale:.97}
 #rapid span{background:var(--ink);border-radius:2em;color:white;font-size:5cqw;padding:.18em .65em;vertical-align:middle}
 #rapid .track{width:78%;margin:0;background:white;height:4.6cqw}
 #clock{display:block;height:100%;background:#f43b21;transform-origin:left}
@@ -875,7 +874,7 @@ textarea{width:100%;font-size:16px;user-select:text;-webkit-user-select:text}
  <li>⚔️ <strong>必殺・一粒斬</strong>　「斬」の合図で下のボタンをタップ！ 0.2秒以内で＋２、0.4秒以内で＋１。</li>
  </ul><p>操作の時間が切れても技は発動するよ。ダメージ上限はそのまま。</p></details>
  <details><summary>ご機嫌とダメージのしくみ</summary><div id="moodHelp"></div>
- <div>２〜３手に一度、１ターン限定のイベントが発生。タブにはご機嫌による特効を表示。技の数字は、缶・機嫌・イベント・見切りを合わせた倍率。コンボは缶の耐性を無視するぞ。一発逆転を除き、１手の上限は48ダメージ。</div>
+ <div>２〜３手に一度、１ターン限定のイベントが発生。タブにはご機嫌による特効を表示。技の数字は、缶・機嫌・イベント・見切りを合わせた倍率。コンボは缶の相性を無視するぞ（缶倍率は×1）。一発逆転を除き、１手の上限は48ダメージ。</div>
  <div>直前の技は×0.55、２手前は×0.6、３手前は×0.7。見切られた技は一発逆転も封じられる。完全に読まれる前に別の手を！</div></details>
  <label><input type="checkbox" id="calm"> 揺れ・光の演出を控えめに</label>
  <button class="sub" id="replayOp">🎬 オープニングを見る</button>
@@ -887,7 +886,7 @@ textarea{width:100%;font-size:16px;user-select:text;-webkit-user-select:text}
 'use strict';
 const GAME_URL = /^https?:$/.test(location.protocol)
  ? location.href.split(/[?#]/)[0]
- : 'https://example.com/corn/';
+ : 'https://kinazabeth.github.io/last-corn/';
 const $ = sel => document.querySelector(sel);
 const ink = '#291c17';
 const MAX_TURNS=10;
@@ -963,7 +962,7 @@ $('.scenery').innerHTML = [
  [0,1].map(n=>`<svg class="puff" style="${n?'right:-1px;transform:scaleX(-1)':'left:-1px'}" viewBox="0 0 360 185"><use href="#puff"/></svg>`).join('');
 $('.choices').innerHTML = cans.map((c,i)=>`<button class="canChoice" data-can="${i}" style="--tag:${c.color}" aria-pressed="${!i}">
  <span class="check"><svg viewBox="0 0 25 25"><path d="M3 13L9 19L22 5" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
- <div class="product">${product(i)}</div><strong>${c.short}</strong><span class="badge">${c.level}</span></button>`).join('');
+ <span class="product">${product(i)}</span><strong>${c.short}</strong><span class="badge">${c.level}</span></button>`).join('');
 $('#hint').textContent=cans[0].hint;
 const world=$('#world'), actor=$('#actor'), extra=$('#extra'), cut=$('#cut'), message=$('#message'), rapid=$('#rapid');
 const game={can:0,speed:1,busy:false,mode:'home',tab:0};
@@ -1008,8 +1007,10 @@ function silenceAudio(){
  const stop=context.currentTime+.014;
  // 予約済みのジングルも止める。復帰時に続きをまとめて鳴らさない。
  for(const node of voices){
-  if(context.state!=='running')node.disconnect();
-  else node.stop(stop);
+  if(context.state==='running'){
+   try{node.stop(stop);continue}catch{}
+  }
+  try{node.disconnect()}catch{}
  }
  voices.clear();
  nextNote=0;
@@ -1598,7 +1599,7 @@ function showField(docking=false){
  const advice=document.createElement('strong');
  advice.textContent=event.hint;$('#line').append(advice);
  if(!docking)motion(message,['translateY(5%)','translateY(-3%)','translateY(0)'],340);
- chime([587,784,988],.075,'triangle');
+ if(!docking)chime([587,784,988],.075,'triangle');
 }
 
 $('#limit').textContent=MAX_TURNS;
@@ -1630,9 +1631,10 @@ function loadBook(){
 }
 const completion=()=>collection.size+'/'+basicKeys.length;
 function counts(){
+ const complete=basicKeys.every(k=>collection.has(k));
  document.querySelectorAll('.total').forEach(el=>{
   el.textContent=completion();
-  el.classList.toggle('overflowCount',collection.size>basicKeys.length);
+  el.classList.toggle('overflowCount',complete&&collection.size>basicKeys.length);
  });
 }
 function unlock(k){
@@ -1647,7 +1649,8 @@ function row(icon,label,detail,owned){
 }
 function bookView(page){
  bookPage=page;
- $('#progress').style.width=Math.min(100,100*collection.size/basicKeys.length)+'%';
+ const basicCount=basicKeys.filter(k=>collection.has(k)).length;
+ $('#progress').style.width=100*basicCount/basicKeys.length+'%';
  $('#shelf').innerHTML=pages.map((p,i)=>{
   const owned=p.keys.filter(k=>collection.has(k)).length;
   const goal=p.keys.filter(isBasic).length;
@@ -1675,7 +1678,6 @@ function bookView(page){
   }).join('');
  }
  entries.scrollTop=0;
- const basicCount=basicKeys.filter(k=>collection.has(k)).length;
  let note='';
  if(basicCount===basicKeys.length){
   note='全制覇！ あなたが最後の１粒です。';
@@ -1871,7 +1873,7 @@ async function canBeat(pivot,stick,can,combo){
  const pad=`<button class="beatPad" aria-label="拍に合わせてタップ">
  <span class="beatCount">あと２拍</span><strong>TAP</strong>
  <span class="beatDots">${repeatArt(total,()=>'<i></i>')}</span></button>`;
- say(combo?.prompt||'予告の２拍を聞いて、続けて'+total+'回！ ボタンの縁が黄色くなったらタップ。','缶底リズム部');
+ say(combo?.prompt||'予告の２拍と同じリズムで'+total+'回タップ！ 黄色く光るタイミングが狙い目。','缶底リズム部');
  let hits=0,perfect=0;
  await miniRound('beat','缶と一緒に叩け！','0 / '+total,pad,(lead+total-1)*beat+windowMs+12,ui=>{
   const pad=ui.button,count=pad.querySelector('.beatCount'),face=pad.querySelector('strong');
@@ -1891,7 +1893,6 @@ async function canBeat(pivot,stick,can,combo){
    const elapsed=now-start,idx=Math.floor(elapsed/beat),i=idx-lead;
    if(idx!==recent&&i<total){
     recent=idx;
-    count.textContent=i<0?'あと'+(lead-idx)+'拍':(i+1)+' 拍目';
     const dir=idx%2?1:-1;
     tone(i<0?430:565,.13,.055,'sine',300);
     motion(can,['rotate(0deg)','rotate('+(dir*9)+'deg)','rotate(0deg)'],beat*game.speed);
@@ -1899,9 +1900,14 @@ async function canBeat(pivot,stick,can,combo){
    for(let j=0;j<total;j++){
     if(!dots[j].className&&elapsed>(j+lead)*beat+windowMs)grade(j,'MISS',now);
    }
-   pad.classList.toggle('onBeat',i>=0&&i<total&&elapsed%beat<beat*.4);
+   const nearest=Math.round(elapsed/beat)-lead;
+   const onBeat=nearest>=0&&nearest<total&&Math.abs(elapsed-(nearest+lead)*beat)<=beat*.22;
+   pad.classList.toggle('onBeat',onBeat);
+   const shown=onBeat?nearest:i;
+   const label=shown<0?'あと'+(-shown)+'拍':(shown+1)+' 拍目';
+   if(count.textContent!==label)count.textContent=label;
    if(now>feedbackUntil&&!dots[total-1].className){
-    const cue=i<0?'準備！':'TAP';
+    const cue=shown<0?'準備！':'TAP';
     if(face.textContent!==cue)face.textContent=cue;
     delete pad.dataset.grade;
    }
@@ -2039,7 +2045,7 @@ async function wordCatch(combo){
  });
  const bonus=hits===3&&!miss?2:hits>=2?1:0;
  const lines=combo?.reactions||['いいところ、ひとつもない？','もうひと声！','今日からここに住む。'];
- if(combo&&hits===3)await realWait(850);
+ if(hits===3)await realWait(combo?850:750);
  return miniResult(bonus,hits===3?'全肯定！':hits+' 粒ぶんの愛',hitReaction(lines,hits,3),combo?1200:850);
 }
 
@@ -2064,6 +2070,10 @@ function turntable(i){
  <circle cx="123" cy="15" r="9" fill="#c1afd2" stroke="#120e22" stroke-width="3"/>
  <path d="M114 57L122 61L113 77L104 72Z" stroke="#120e22" stroke-width="2" fill="${neon}"/>
  </svg></button>`;
+}
+function tryCapture(el,e){
+ if(!e.isTrusted)return;
+ try{if(!el.hasPointerCapture?.(e.pointerId))el.setPointerCapture?.(e.pointerId)}catch{}
 }
 async function djSet(){
  const mixer=`<div class="mixer"><b>DJ</b><div class="eq">${repeatArt(5,i=>`<i style="--h:${[36,64,93,64,36][i]}%"></i>`)}</div><span>↔</span></div>`;
@@ -2100,7 +2110,7 @@ async function djSet(){
    ui.on(d,'pointerdown',e=>{
     if(e.button!==0||active!==null)return;
     e.preventDefault();active=e.pointerId;x=e.clientX;y=e.clientY;width=d.getBoundingClientRect().width;
-    if(e.isTrusted&&d.hasPointerCapture?.(active)===false)d.setPointerCapture(active);
+    tryCapture(d,e);
     pump(5,i,i?-1:1);
    });
    ui.on(d,'pointermove',e=>{
@@ -2110,7 +2120,9 @@ async function djSet(){
     x=e.clientX;y=e.clientY;
     pump(Math.min(27,Math.hypot(dx,dy)/width*29),i,Math.sign(Math.abs(dx)>Math.abs(dy)?dx:dy));
    });
-   for(const kind of ['pointerup','pointercancel','lostpointercapture'])ui.on(d,kind,e=>{if(e.pointerId===active)active=null});
+   const release=e=>{if(e.pointerId===active)active=null};
+   for(const kind of ['pointerup','pointercancel','lostpointercapture'])ui.on(d,kind,release);
+   for(const kind of ['pointerup','pointercancel'])ui.on(window,kind,release);
    ui.on(d,'click',e=>{if(e.detail===0)pump(10,i,i?-1:1)});
   });
   const meters=[...mini.querySelectorAll('.eq i')];
@@ -2269,7 +2281,9 @@ function closeMini(){
  mini.hidden=true;mini.replaceChildren();delete mini.dataset.mode;delete mini.dataset.ended;
  $('#commands').classList.remove('tapping');
  $('#arena').classList.remove('starring','rapidCombo');
- reaction();banner('');extra.innerHTML='';quiet=false;
+ reaction();banner('');
+ extra.getAnimations?.().forEach(a=>a.cancel());
+ extra.innerHTML='';quiet=false;
 }
 const palmIcon=`<svg viewBox="0 0 100 82" stroke="${ink}" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round">
  <g transform="rotate(-12 50 41)"><path fill="#ffb568" d="M38 72V65L19 43Q14 32 24 32L35 41V14Q39 4 46 14V29V8Q52 0 58 8V29V13Q65 5 70 14V35V23Q76 16 81 24V49Q80 59 72 65V72Z"/>
@@ -2509,7 +2523,7 @@ async function holdAction(parting){
   ui.on(btn,'pointerdown',e=>{
    if(!e.isPrimary||e.button!==0||started)return;
    e.preventDefault();start(e.pointerId);
-   if(btn.hasPointerCapture(e.pointerId)===false&&e.isTrusted)btn.setPointerCapture(e.pointerId);
+   tryCapture(btn,e);
   });
   for(const type of ['pointerup','pointercancel','lostpointercapture']){
    ui.on(window,type,e=>{if(e.pointerId===active)release()});
@@ -2535,8 +2549,10 @@ async function holdAction(parting){
   await pause(470);
   arena.classList.remove('starring');
   burst(25,'confetti',extra);
-  motion(extra,[{opacity:1,transform:'none'},{opacity:0,transform:'translate(68%,80%) rotate(43deg) scale(.35)'}],650);
-  if(calm)extra.innerHTML='';
+  if(!calm&&extra.animate){
+   extra.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translate(68%,80%) rotate(43deg) scale(.35)'}],
+    {duration:650/game.speed,easing:'ease-in-out',fill:'forwards'});
+  }else extra.innerHTML='';
   overlayLift();
   await pause(620);
  }else{
@@ -2574,14 +2590,20 @@ async function physical(id,combo){
   }
   countdown(start);
   await new Promise(done=>{
-   const end=()=>{if(ended)return;ended=true;clearTimeout(clock);rapid.onclick=null;rapid.hidden=true;$('#arena').classList.remove('rapidCombo');$('#commands').classList.remove('tapping');done()};
+   const inputs=new AbortController(),options={signal:inputs.signal};
+   const end=()=>{if(ended)return;ended=true;clearTimeout(clock);inputs.abort();rapid.hidden=true;$('#arena').classList.remove('rapidCombo');$('#commands').classList.remove('tapping');done()};
    const clock=setTimeout(end,2600/game.speed);
-   rapid.onclick=()=>{
+   const press=()=>{
     taps++;$('#rapid span').textContent=taps+'/8';rapid.style.setProperty('--pct',12.5*taps+'%');
     animateCan(shakeFrames,225);tone(320+taps*50,.14,.09,'square',170);
     if(combo?.spin)motion(actor.querySelector('svg'),['rotate(0)','rotate(360deg)'],240);
     burst(combo?11:4,'star');if(taps>=8)end();
    };
+   rapid.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    e.preventDefault();press();
+   },options);
+   rapid.addEventListener('click',e=>{if(e.detail===0)press()},options);
   });
   animateCan(shakeFrames,280,2);
   impact();if(taps===8)banner('連打完了！');else banner('');
@@ -2716,7 +2738,7 @@ async function attack(id){
  else if(id<8)({bonus,outcome}=await mental(id,combo));
  else bonus=await chaos(id,combo);
  const {loss,lucky}=resolveMove(game,id,plan,taps,bonus);
- game.hp-=loss;update();
+ const nextHp=game.hp-loss;
  const replies=aftermath[id],use=seen[id]++;
  if(id===0)outcome=taps?'shaken':'idle';
  const line=outcome?replies[outcome]:replies[use%replies.length];
@@ -2727,22 +2749,23 @@ async function attack(id){
  if(combo)report=combo.report;
  if(plan.age>=0)report='その手は見切られた！ 別の技を試そう。';
  if(plan.read)report='「次の手まで知ってるよ」完全見切り！ 最大４ダメージ。';
- if(game.hp===0)report=combo?.winLine||(lucky?'まさかの一発逆転！ 缶の奥から黄色い影が！':'ついに頑固さがゼロに！ 出るぞ、出るぞ……！');
- // 特効・見切りの実況があるターンにも、次の技につながる一言を残す。
- const beat=combo?.report||line;
- if(game.hp>0&&report!==beat&&(combo?.prompt||(!combo&&[0,4,9,10].includes(id)))){
-  say(beat,combo?.name||m[0]);
-  await realWait(1450);
- }
+ if(nextHp===0)report=combo?.winLine||(lucky?'まさかの一発逆転！ 缶の奥から黄色い影が！':'ついに頑固さがゼロに！ 出るぞ、出るぞ……！');
  if(id===8){
-  banner(game.hp===0?'７７７':'７７６',game.hp===0?'jackpot':'');
-  chime(game.hp===0?[660,880,1320,1760]:[370,220,123],.11);
-  if(game.hp===0){burst(56,'star');flash('#ffe58f')}
+  banner(nextHp===0?'７７７':'７７６',nextHp===0?'jackpot':'');
+  chime(nextHp===0?[660,880,1320,1760]:[370,220,123],.11);
+  if(nextHp===0){burst(56,'star');flash('#ffe58f')}
   else animateCan(['none','rotate(82deg) translateX(15%)','rotate(91deg)','rotate(91deg)','none'],860);
   await pause(880);banner('');
  }
+ // 特効・見切りの実況があるターンにも、次の技につながる一言を残す。
+ const beat=combo?.report||line;
+ if(nextHp>0&&report!==beat&&(combo?.prompt||(!combo&&[0,4,9,10].includes(id)))){
+  say(beat,combo?.name||m[0]);
+  await realWait(1450);
+ }
+ game.hp=nextHp;update();
  say(report,combo?combo.name+'　−'+loss:'頑固さ −'+loss+(lucky?'　大逆転！':''));
- $('#damage').classList.toggle('great',bonus===2);
+ $('#damage').classList.toggle('great',bonus===2||(id<2&&taps===8));
  $('#damage').textContent='−'+loss;
  motion($('#damage'),['rotate(8deg) scale(.25)','rotate(9deg) scale(1.2)','rotate(9deg) scale(1)'],340);
  bob();burst(combo?62:id>=8?42:16,'star');impact(!!combo||id>=8);
