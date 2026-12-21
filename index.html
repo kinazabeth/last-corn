@@ -1,4 +1,12 @@
 <!DOCTYPE html>
+<!--
+ 🌽 よくぞ缶の底（ソースコード）まで覗き込みましたね！
+ ========================================================
+ 『最後の1粒 〜コンポタ缶の底のアイツ〜』
+ 外部画像ゼロ・外部音源ゼロ・index.html 1ファイル完結！
+ ※注意：コード内の HP を 0 に書き換えて勝っても、コーンはあなたの良心をずっと見ています。
+ ※開発期間：3日間
+-->
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
@@ -12,10 +20,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="最後の1粒 〜コンポタ缶の底のアイツ〜">
 <meta name="twitter:description" content="空のコンポタ缶の底に残った最後のコーン1粒を、物理・会話・カオス演出で10ターン以内に取り出すスマホ向けバカゲー！">
-<!-- 公開時に og:url はゲームのURL、og:image はSNS用画像の絶対URLに差し替えてください。 -->
 <meta property="og:url" content="https://kinazabeth.github.io/last-corn/">
-<meta property="og:image" content="https://kinazabeth.github.io/last-corn/ogp.png?v=2">
-<meta name="twitter:image" content="https://kinazabeth.github.io/last-corn/ogp.png?v=2">
+<meta property="og:image" content="https://kinazabeth.github.io/last-corn/ogp.png?v=3">
+<meta name="twitter:image" content="https://kinazabeth.github.io/last-corn/ogp.png?v=3">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#291c17;--red:#ff432e;--paper:#fffdf4;--speed:1;--edge:clamp(2.5px,.42vmin,4px);--lift:clamp(4px,.68vmin,7px)}
@@ -539,7 +546,9 @@ textarea{width:100%;font-size:16px;user-select:text;-webkit-user-select:text}
 .hitPad.wrong{background:#ffae98}
 #arena.starring #actor{visibility:hidden}
 #arena.starring #extra{width:100%;height:97%;overflow:hidden}
-#arena .reaction{top:3%;right:0;z-index:2;font-size:3.8cqw;white-space:nowrap;transform:rotate(4deg)}
+#arena .reaction{top:3%;right:0;z-index:2;font-size:3.6cqw;max-width:66%;line-height:1.3;text-align:center;text-wrap:balance;line-break:strict;transform:rotate(4deg)}
+#play.acting #message:not(.event) #line{line-break:strict;text-wrap:balance}
+#play.acting #message.phrases #line,#arena .reaction.phrases{word-break:keep-all;overflow-wrap:anywhere}
 #arena.starring .reaction{top:1%;font-size:3.5cqw}
 #mini .actionKey{width:100%;height:100%;align-content:center;gap:2cqw;background:linear-gradient(165deg,#fffdf2,#fff0b5);box-shadow:inset 0 -1.5cqw #ebbe66,0 .9cqw var(--ink);font-size:6.5cqw;line-height:1.18;padding-bottom:1.5cqw}
 #mini .actionKey:before{content:"";position:absolute;inset:0;background:radial-gradient(#88491c30 .36cqw,transparent .4cqw) 0 0 /2.5cqw 2.5cqw;z-index:-2}
@@ -632,6 +641,62 @@ textarea{width:100%;font-size:16px;user-select:text;-webkit-user-select:text}
 .sideKey.nextSide{background:repeating-conic-gradient(#ffffff40 0 12deg,transparent 12deg 24deg),#ffb918;box-shadow:inset 0 -1.6cqw #ea6723,0 .9cqw var(--ink);color:var(--ink)}
 #mini[data-ended] .sideKey{filter:saturate(.7)}
 
+/* ミニゲームの最高評価とSS勝利 */
+#damage.great{font-size:16cqw;color:#ffdb24;text-shadow:0 .055em #ff7518;top:13%}
+#damage.great::before{
+ content:"会心!!";position:absolute;left:-.5em;top:-.82em;transform:rotate(-21deg);
+ padding:.12em .44em .18em;border:.12em solid var(--ink);border-radius:.38em;
+ color:white;background:#e8271c;box-shadow:0 .1em var(--ink);font-size:.285em;
+ letter-spacing:.02em;line-height:1.08;text-shadow:none;-webkit-text-stroke:0
+}
+#verdict.perfect{
+ color:#ffb800;-webkit-text-stroke:.16em #fff;
+ text-shadow:0 .075em #ee5100;filter:drop-shadow(0 .65cqw var(--ink)) drop-shadow(0 0 .22cqw var(--ink)) drop-shadow(0 1cqw 1.5cqw #ff9415a8)
+}
+/* 両側の締め具と帯。ボタンの寸法は共通 */
+.key.squeezed{
+ color:#563279;background:repeating-linear-gradient(-45deg,#fff3 0 1.6cqw,transparent 1.6cqw 3.2cqw),#dfcef2;
+ border-color:#46275f;box-shadow:0 4px #402353,inset 0 -1.1cqw #b89ad8;opacity:1;
+ border-radius:4cqw;isolation:isolate;padding-top:2.25cqw;font-size:3.65cqw;white-space:nowrap;
+}
+.key.squeezed>span:first-child{gap:.7cqw}
+.key.squeezed i{font-size:4.6cqw;filter:grayscale(.8)}
+.key.squeezed::before,.key.squeezed::after{
+ content:"";position:absolute;top:13%;bottom:13%;width:3.2cqw;
+ background:linear-gradient(#7952bd 0 20%,#b584fc 20% 35%,#8852cb 35% 70%,#613898 70%);
+ border:2px solid #46275f;border-radius:0 90% 90% 0;left:-.65cqw;transform:skewY(8deg)
+}
+.key.squeezed::after{left:auto;right:-.65cqw;transform:scaleX(-1) skewY(8deg)}
+.squeezeTag{
+ position:absolute;top:-.54em;left:50%;transform:translateX(-50%) rotate(-3deg);
+ display:flex;align-items:center;gap:.35em;line-height:1.15;padding:.18em .7em .23em;
+ border-radius:1em;border:1.6px solid #372040;box-shadow:0 1px #372040;
+ color:white;background:#7233ab;font-size:clamp(10px,3cqw,16px);letter-spacing:.04em
+}
+.squeezeTag svg{width:1em;height:1em}
+/* 同じ高さを確保し、操作開始時にタブが移動しないようにする */
+.turbo #commands{margin-top:8.5cqw}
+#choiceClock{
+ position:absolute;left:0;right:0;bottom:calc(100% + 3.35cqw);height:6cqw;
+ display:flex;align-items:center;gap:2cqw;padding:0 2.2cqw;border-radius:4cqw;
+ background:#271732;color:#fff;box-shadow:0 .5cqw #150c1e;
+ font-size:3.2cqw;line-height:1;white-space:nowrap;pointer-events:none;
+}
+#choiceClock b{color:#fbef84;letter-spacing:.04em}
+#choiceSeconds{min-width:3.25em;text-align:right;font:900 3.55cqw/1 Arial,sans-serif;font-variant-numeric:tabular-nums;color:#76fff0}
+.choiceTrack{flex:1;height:2.45cqw;background:#5c476b;overflow:hidden;border-radius:2cqw}
+#choiceFill{
+ display:block;height:100%;transform-origin:left center;border-radius:inherit;
+ background:linear-gradient(90deg,#ff58bc,#ffdf39,#4dffd6);box-shadow:inset 0 .55cqw #ffffff45
+}
+#choiceClock.urgent #choiceSeconds{color:#ff998a}
+#choiceClock.urgent #choiceFill{background:linear-gradient(90deg,#ff3861,#ff994d)}
+#play.skipping #taunt{
+ max-width:44%;top:4%;right:.5%;padding:1.6cqw 2.4cqw;transform:rotate(4deg);
+ text-align:center;word-break:keep-all;font-size:3.6cqw;line-height:1.3;z-index:1
+}
+#line>span{display:block}
+#play:not(.acting) #taunt{line-height:1.25;text-wrap:balance}
 </style>
 </head>
 <body>
@@ -742,6 +807,9 @@ textarea{width:100%;font-size:16px;user-select:text;-webkit-user-select:text}
   </div>
   <button id="message" class="paper" disabled><b id="who">実況</b><span id="line" aria-live="polite"></span><span id="next">▼</span></button>
   <div id="commands">
+   <div id="choiceClock" role="timer" aria-label="技を選ぶ残り時間" hidden>
+    <b>⚡ はやく選べ！！</b><span class="choiceTrack"><i id="choiceFill"></i></span><span id="choiceSeconds">4.0 秒</span>
+   </div>
    <div class="tabs"></div>
    <div class="keys"></div>
    <div id="mini" hidden></div>
@@ -789,6 +857,8 @@ textarea{width:100%;font-size:16px;user-select:text;-webkit-user-select:text}
  <p>👊 <strong>物理</strong> で揺さぶる。振るときは連打、叩くときは黄色を狙え！<br>💬 <strong>会話</strong> で心を動かす。セリフか缶をタップして進めよう。<br>⚡ <strong>カオス</strong> で一発逆転を狙う。</p>
  <p>黄色い技はチャンス！ ご機嫌と場のイベントで威力が変わるぞ。「✨?」は未発見のコンボ、「🔥」は発見済み。</p>
  <p>直近３手は見切られるぞ。同じ技を３回、または２技を交互に４回使うと、最大４ダメージ！</p>
+ <p><strong>くびれ缶</strong>　毎ターン、物理・会話・カオスから１技ずつ「くびれ封印」で使えなくなるよ。</p>
+ <p><strong>ドパガキ缶</strong>　技選びは４秒！ 迷うと缶が跳ねて０ダメージで１ターン消費。遊び方・図鑑を開くと一時停止。</p>
  <details><summary>全12技の操作方法</summary>
  <ul id="miniHelp">
  <li>🥫 <strong>振る</strong>　８回まで連打！</li>
@@ -815,7 +885,6 @@ textarea{width:100%;font-size:16px;user-select:text;-webkit-user-select:text}
 <dialog id="manual" class="paper"><p>長押ししてコピーしてください。</p><textarea readonly rows="6"></textarea><button class="sub">とじる</button></dialog>
 <script>
 'use strict';
-// 公開先が決まったら、引用符の中にゲームのURLを設定できます。
 const GAME_URL = /^https?:$/.test(location.protocol)
  ? location.href.split(/[?#]/)[0]
  : 'https://example.com/corn/';
@@ -824,8 +893,8 @@ const ink = '#291c17';
 const MAX_TURNS=10;
 const cans = [
  {short:'通常の缶',name:'通常のコンポタ缶',level:'ふつう',color:'#009b65',hint:'まずはコレ！ 素直な王道コンポタ缶。',hp:135,rates:[1,1,1],quip:'まだ帰りません。'},
- {short:'くびれ缶',name:'珍しいくびれ缶',level:'むずかしい',color:'#7350d6',hint:'物理に強いくびれ。心に直接訴えよう！',hp:165,rates:[.38,1.23,1.06],quip:'ここ、家賃ゼロ。'},
- {short:'ドパガキ缶',name:'ドパガキ仕様の缶',level:'カオス',color:'#e51c73',hint:'何もかもが２倍速。音量にご注意！',hp:155,rates:[1,1,1.23],quip:'倍速で居座るぜ！'}
+ {short:'くびれ缶',name:'珍しいくびれ缶',level:'むずかしい',color:'#7350d6',hint:'物理に強く、毎ターン各枠１技がくびれで封印！',hp:165,rates:[.38,1.23,1.06],quip:'ここ、家賃ゼロ。'},
+ {short:'ドパガキ缶',name:'ドパガキ仕様の缶',level:'カオス',color:'#e51c73',hint:'常時２倍速＆選択４秒制限！ 迷うと勝手に跳ねる！',hp:155,rates:[1,1,1.23],quip:'倍速で居座るぜ！'}
 ];
 function star(x,y,s=1,c='#ffdc22',r=0) {
  return `<use href="#star" stroke="${ink}" fill="${c}" transform="translate(${x} ${y}) rotate(${r}) scale(${s})"/>`;
@@ -1092,6 +1161,7 @@ function jitter(on=true){$('#play').classList.toggle('shake',on)}
 function animateCan(frames,ms,count=1){return motion(actor,frames,ms,count)}
 function bob(){animateCan(['scale(1)','translateY(-10%) rotate(-11deg)','scale(1.1,.89)','scale(1)'],370)}
 function say(s,who='実況'){
+ message.classList.toggle('phrases',s.includes('　'));
  message.classList.toggle('longReply',s.length>30);$('#who').textContent=who;$('#line').textContent=s;
 }
 function talk(s,who){
@@ -1107,6 +1177,7 @@ function talk(s,who){
  });
 }
 function changeMode(mode){
+ cancelChoice();playEpoch++;$('#play').classList.remove('skipping');
  game.mode=mode;
  world.classList.toggle('playing',mode==='play');
  world.classList.remove('warm');
@@ -1147,7 +1218,7 @@ const groups=[
 ];
 // [表示名, 絵, 技名, 基礎ダメージ, 逆転率(%), 称号, 取り出した後, 技の実況]
 const moves=[
- ['振る','🥫','全力シェイク',6,1,'人間ミキサー','利き腕だけが、夏を迎えた。','腕を信じて、上下に振れ！'],
+ ['振る','🥫','全力シェイク',6,1,'人間ミキサー','利き腕だけが、夏を迎えた。','上下に振れ！　缶の中で何かが鳴ってるぞ。'],
  ['底を叩く','✋','缶底平手打ち',7,1,'缶底の打楽器奏者','拍手かと思って出てきたらしい。','缶の底に、心を込めて一撃を。'],
  ['箸を１本入れる','🥢','箸１本での救出',9,3,'一本箸の剣豪','もう１本は、最後まで見守っていた。','たまたまあった割り箸を割る。一本に運命を託した。'],
  ['息を吹き込む','💨','肺活量の暴力',8,2,'局地的な台風','吹き返し　顔に広がる　黄色の粒','一度、深く吸う。缶内の気圧配置が変わる。'],
@@ -1156,12 +1227,12 @@ const moves=[
  ['褒めちぎる','💖','全肯定の嵐',10,2,'一粒専属の全肯定係','照れたコーンの糖度が２度上がった。','コーンの長所を、五十音順に挙げ始めた。'],
  ['回想と決別','💔','回想を挟んだ後の決別',13,4,'全米が泣いた一粒','エンドロールの出演者は、２名。','ふと、あの冬のことを思い出した。'],
  ['激アツ演出','🎰','虹色激アツリーチ',5,12,'虹色の引き強','当選賞品はコーン１粒。等価交換です。','缶の奥から、聞き覚えのない大当たり音が！'],
- ['勝手にバウンド','🎵','自発的バウンド',10,3,'缶底フロアのＤＪ','アンコールは空き缶でお届けします。','缶が勝手に拍を取り始めた。今夜は長い。'],
- ['倍速シェイク','⚡','倍速レーザーシェイク',11,3,'無駄な演出の神','演出費２億円。収穫量０.３グラム。','予算をすべて光線に投入した。'],
+ ['勝手にバウンド','🎵','自発的バウンド',10,3,'缶底フロアのＤＪ','アンコールは空き缶でお届けします。','缶底から低音が響く。ＤＪ、次の曲よろしく！'],
+ ['倍速シェイク','⚡','倍速レーザーシェイク',11,3,'無駄な演出の神','演出費２億円。収穫量０.３グラム。','右！　左！　缶の光が、手の動きについてくる！'],
  ['必殺・一粒斬','⚔️','奥義・一粒斬',12,5,'缶を斬らずに粒を斬る者','空間だけが真っ二つ。缶は資源ごみへ。','一粒に、全人類の空腹を乗せて。']
 ];
 const chats=[
- [['缶に残ると、君は「残り物」だ。','……うん。','今出れば、君が「メイン」だ。'],['この缶の内容量はもうゼロだ。','じゃあ、僕は何なの？','それは次回の会議で決めよう。']],
+ [['話せばわかる。まず、僕の主張を聞いてほしい。','じゃあ、この空欄に入る助詞は？','……そこから？']],
  [['急いで飲んで、ごめん。','何に対して謝ってるの？','君の名前を、最後まで「具」だと思ってた。'],['もう二度と置き去りにしません。','そのセリフ、クルトンにも言ったね？','……ご存じでしたか。']],
  [['君、すごくいい黄色だね。','ほんと？','信号だったら、全員止まって見とれるよ。'],['君のその粘り、尊敬してるよ。','ありがとう。もっと粘るね。','……褒める場所、間違えた。']],
  [['あれは寒い冬の日。君は自販機の中にいた。','「あったか〜い」の灯り。二人の手を包むぬくもり。','さよなら。もう君を、振り回したくないんだ。','……最後に、もう一度だけ振ってよ。'],
@@ -1178,15 +1249,27 @@ const combos=[
   intro:'見守っていたもう１本が、ついに抜刀した。',report:'二振りの妖刀が空間を裂く。要するに、つまんだ。'},
  {from:3,to:0,tapPower:1.75,spin:true,name:'缶内ハリケーン',rank:'気象庁未確認の低気圧',after:'台風の目に、つぶらな瞳があった。',
   intro:'呼気と遠心力が合体！ 連打で風速を上げろ！',report:'缶内全域に暴風警報。避難先は飲み口です。'},
- {from:9,to:8,jackpot:30,winLine:'７７７！ 景品の方から飛んできた！',name:'深夜3時の違法カジノ',rank:'午前３時の大当たり',after:'換金所には、バターしかなかった。',
-  intro:'午前３時。踊る缶の床下から、謎のスロットが出現！',report:'７７６。ディーラーの粒が、最後の７を押さえていた。'},
- {from:4,to:10,name:'論破からの物理（倍速）',rank:'議事録を揺らす者',after:'満場一致。全員の首が縦に揺れた。',
-  intro:'「以上、３点の根拠から……振ります」',report:'異議は認められない！ 強制的に首を縦に振られる！'},
- {from:0,to:2,name:'手回し式わたあめ工場',rank:'縁日の錬金術師',after:'原材料名には、気合いと書かれた。',
-  intro:'高速回転が残る缶に、割り箸を１本。屋台、開業。',report:'巻きついたのは、粒と店主の生活だった。'},
+ {from:9,to:8,jackpot:30,name:'深夜3時の違法カジノ',rank:'午前３時の常連客',after:'翌朝、レシートに「選曲料　１粒」とあった。',
+  intro:'７、７、７……。曲を予約したはずが、何かが回りだした。',
+  prompt:'「午前３時からは、こっちの営業なんで。」',autoPush:'「じゃ、僕が押すね。」',
+  report:'「惜しい！　……今、最後のリール指で止めた？」',winLine:'大当たり！　景品がディーラーの顔をしている。'},
+ {from:4,to:10,name:'論破からの物理（倍速）',rank:'実演派の弁護士',after:'議事録の最後の３行は、ずっと同じミミズの絵だった。',
+  intro:'では実演します。まず缶を右へ。次に左へ。',prompt:'左右交互にタップ！　異議が出る前に振り切れ！',
+  reactions:['「実演、始まってます？」','「その説明、ちょっと左右にブレてるよ。」','「わかった！　わかったから！　首が勝手にうなずく！」'],
+  report:'議事録には「身ぶりが大きい」とだけ記された。',winLine:'コーンが勢いよく退席した。以上、閉会！'},
+ {from:0,to:2,name:'手回し式わたあめ工場',rank:'縁日の錬金術師',after:'砂糖を入れ忘れたことに、撤収中に気づいた。',
+  intro:'「わたあめ屋のおじさん、割り箸でこうやって縁を叩いてたよね？」',
+  prompt:'屋台の呼び込みだ！　お手本の２拍に続いて６回叩け！',
+  reactions:['「開店前から静かすぎない？」','「お客さん、何屋か聞いてるよ。」','「へい、いらっしゃい！　……僕が店番？」'],
+  report:'割り箸をくるっとひと回し。粒は棒の裏に隠れた。',winLine:'割り箸をひと回し。ふわふわの……粒だ。粒しかない。'},
  {from:10,to:6,name:'銀河最前列・全力推し活',rank:'一粒古参ファン',after:'初の単独公演。観客も単独だった。',
-  intro:'さっきのレーザー、全部ペンライトだったのか！',report:'ファンサで一瞬、飲み口に手を振った！',
-  lines:['照明さん、黄色だけでお願いします！','僕、歌えないよ？','きゃー！目が合ったあああああ！']}
+  intro:'「最前列の人、声出せるー？」……僕しかいない。',
+  chain:{from:4,bridge:'「そこの傍聴席の人、さっきからいい動きしてるね。」',intro:'「傍聴席、いや、最前列の人！　声出せるー？」'},
+  lines:['出せるよーーー！！','じゃあ、僕の好きなところ３つ！','急に距離近いな！？'],
+  prompt:'推しに届け！　ほめ言葉を３つ選べ！',
+  cheers:['「うんうん！」','「そこまで見てくれてたの？」','「今日ここに来てよかった！」'],miss:'「それ、缶の裏に書いてあるやつ！」',
+  reactions:['「……緊張するよね。僕も。」','「続きは握手会で聞くね。」','「次の曲、君のために歌います。」'],
+  report:'飲み口から小さな手が振り返した。こっちも振り返した。',winLine:'「受け止めてね！」まさかの客席ダイブ。客は僕ひとり。'}
 ];
 // 係数表の並びは［物理、会話、カオス］。技ごとの特例を優先する。
 const noisy=[0,1,8,9,10,11];
@@ -1224,13 +1307,24 @@ const events=[
   rates:[.75,.75,.75],special:{8:2,11:2},reply:'ハトは飛び去った。予約もキャンセルになった。'}
 ];
 const spacing=()=>choice([2,3]);
+function drawSeals(s){
+ if(s.can!==1)return [];
+ return [choice([0,1,2,3]),choice([4,5,6,7]),choice(isClosed(s,8)?[9,10,11]:[8,9,10,11])];
+}
+function isSqueezed(s,id){
+ return s.can===1&&s.squeezed.includes(id);
+}
 function initialBattle(can){
- return {can,hp:cans[can].hp,turn:0,last:-1,history:[],mood:choice(normalMoods),moodLeft:spacing(),
+ const s={can,hp:cans[can].hp,turn:0,last:-1,history:[],mood:choice(normalMoods),moodLeft:spacing(),
   casinoClosed:false,lowTriggered:false,event:null,nextEvent:spacing(),pool:[]};
+ s.squeezed=drawSeals(s);
+ return s;
 }
 function nextTurn(s,id){
- s.history=[id,...s.history.slice(0,2)];
- const rule=moodRules.find(r=>r.test(s,id)&&Math.random()<r.chance);
+ // 時間切れは技履歴に入れず、技に反応する機嫌変化も起こさない。
+ s.squeezed=drawSeals(s);
+ if(id!==null)s.history=[id,...s.history.slice(0,2)];
+ const rule=id===null?null:moodRules.find(r=>r.test(s,id)&&Math.random()<r.chance);
  s.event=null;
  if(s.turn===s.nextEvent){
   if(!s.pool.length)s.pool=events.slice();
@@ -1255,7 +1349,7 @@ function isClosed(s,id){
  return s.casinoClosed && s.last===casinoCombo.from && id===casinoCombo.to;
 }
 function previewMove(s,id){
- const combo=isClosed(s,id)?undefined:combos.find(c=>c.from===s.last&&c.to===id);
+ const combo=isClosed(s,id)||isSqueezed(s,id)?undefined:combos.find(c=>c.from===s.last&&c.to===id);
  const [a,b,c]=s.history;
  const age=s.history.indexOf(id);
  // AAA または ABAB 以降は完全見切り。別の技を選べばこの上限は外れる。
@@ -1283,6 +1377,12 @@ function moveLabel(id){
   return `<button class="key closed" data-id="${id}" disabled>
    <span><i aria-hidden="true">${moves[id][1]}</i>${moves[id][0]}</span>
    <span class="closedTag">本日閉店</span><span class="tape" aria-hidden="true"><b>KEEP OUT</b></span>
+  </button>`;
+ }
+ if(isSqueezed(game,id)){
+  return `<button class="key squeezed" data-id="${id}" disabled>
+   <span><i aria-hidden="true">${moves[id][1]}</i>${moves[id][0]}</span>
+   <span class="squeezeTag"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="2" y="9" width="16" height="10" rx="2.5" fill="currentColor"/><circle cx="10" cy="14" r="2" fill="#7233ab"/></svg>くびれ封印</span>
   </button>`;
  }
  const p=previewMove(game,id);
@@ -1335,6 +1435,7 @@ function showMood(mood){
 function tabBonus(index){
  const m=game.mood;
  const limited=Object.keys(m.special||{}).find(id=>(id>>2)===index);
+ if(limited!==undefined&&isSqueezed(game,+limited))return '';
  const value=limited===undefined?m.rates[index]:m.special[limited];
  if(value<=1)return '';
  const tech=limited===undefined?'':moves[limited][0].split(/[をと]/)[0]+' ';
@@ -1598,7 +1699,7 @@ window.addEventListener('storage',e=>{
 loadBook();counts();
 function clue(to,tab=false){
  const c=combos.find(c=>c.from===game.last&&(tab?Math.floor(c.to/4):c.to)===to);
- if(!c||isClosed(game,c.to))return '';
+ if(!c||isClosed(game,c.to)||isSqueezed(game,c.to))return '';
  const known=collection.has(recipeKey(c));
  return `<span class="clue ${known?'known':''}" aria-label="${known?c.name:'未発見の派生技'}">${known?(tab?'🔥':'🔥派生!'):'✨?'}</span>`;
 }
@@ -1609,12 +1710,96 @@ function tabs(i){
  $('.tabs').innerHTML=groups.map(([name,tone,d],j)=>`<button class="tab${bonuses[j]?' boosted':''}" data-tab="${j}" style="--tone:${tone}" aria-pressed="${j===i}"><span class="tabName"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" fill="none"><path d="${d}"/></svg>${name}</span>${bonuses[j]}${clue(j,true)}</button>`).join('');
  $('.keys').innerHTML=Array.from({length:4},(_,j)=>moveLabel(i*4+j)).join('');
 }
+// 選択できる間だけ、実時間で４秒。タブの描画とは独立してターンごとに管理する。
+const CHOICE_MS=4000;
+const choiceBar=$('#choiceClock'), choiceFill=$('#choiceFill'), choiceSeconds=$('#choiceSeconds');
+let selectionClock=null, playEpoch=0;
+function choosing(){
+ return game.mode==='play'&&!game.busy&&game.turn<MAX_TURNS;
+}
+function choicePaused(){
+ return document.hidden||$('#guide').open||$('#book').open;
+}
+function cancelChoice(){
+ if(selectionClock)cancelAnimationFrame(selectionClock.frame);
+ selectionClock=null;
+ choiceBar.hidden=true;
+}
+function drawChoice(clock){
+ if(clock!==selectionClock||clock.deadline===null)return;
+ if(!choosing()||game.can!==2){cancelChoice();return}
+ if(choicePaused()){syncChoice();return}
+ const ms=clock.deadline-performance.now();
+ if(ms<=0){timeoutSkip(clock);return}
+ choiceFill.style.transform='scaleX('+Math.min(1,ms/CHOICE_MS)+')';
+ const tenth=Math.ceil(ms/100);
+ if(tenth!==clock.tenth){
+  clock.tenth=tenth;
+  choiceSeconds.textContent=(tenth/10).toFixed(1)+' 秒';
+  choiceBar.classList.toggle('urgent',ms<=1000);
+ }
+ clock.frame=requestAnimationFrame(()=>drawChoice(clock));
+}
+function syncChoice(){
+ const clock=selectionClock;
+ if(!clock)return;
+ if(choicePaused()){
+  if(clock.deadline!==null){
+   clock.remaining=Math.max(0,clock.deadline-performance.now());
+   clock.deadline=null;
+   cancelAnimationFrame(clock.frame);
+  }
+ }else if(clock.deadline===null){
+  clock.deadline=performance.now()+clock.remaining;
+  drawChoice(clock);
+ }
+}
+function startChoice(){
+ if(game.can!==2||!choosing()||selectionClock)return;
+ selectionClock={remaining:CHOICE_MS,deadline:null,frame:0,tenth:null};
+ choiceBar.hidden=false;
+ syncChoice();
+}
+const dialogWatch=new MutationObserver(syncChoice);
+for(const dialog of [$('#guide'),$('#book')])dialogWatch.observe(dialog,{attributes:true,attributeFilter:['open']});
+document.addEventListener('visibilitychange',syncChoice);
+
+async function timeoutSkip(clock=selectionClock){
+ if(!clock||clock!==selectionClock||clock.deadline===null||game.can!==2||!choosing()||choicePaused())return;
+ // 最初の await より先に、操作とこのターンの時計を両方止める。
+ lock(true);
+ const epoch=playEpoch;
+ game.turn++;update();
+ clearDamage();message.classList.remove('event');world.classList.remove('warm');
+ $('#play').classList.add('skipping');
+ $('#taunt').hidden=false;
+ $('#taunt').textContent='遅すぎｗ スキップしまーす！';
+ say('待ちきれずに缶が勝手に跳ねた！ １ターン無駄にした！','時間切れ　０ダメージ');
+ const line=$('#line'),cost=document.createElement('span');
+ cost.append(line.firstChild.splitText(line.textContent.indexOf(' ')+1));
+ line.append(cost);
+ animateCan(['none','translateY(9%) scale(1.16,.8)','translate(-20%,-17%) rotate(-28deg)',
+  'translateY(7%) scale(1.2,.78)','translate(18%,-13%) rotate(27deg)','none'],930,2);
+ chime([262,659,294,784,196],.09,'triangle');impact();burst(22,'star');burst(10,'laser');
+ await realWait(1360);
+ if(epoch!==playEpoch)return;
+ $('#play').classList.remove('skipping');$('#taunt').hidden=true;
+ if(game.turn>=MAX_TURNS){await ending(false,game.last,null);return}
+ $('#who').textContent='前のターン　０ダメージ';
+ await advanceTurn(null);
+}
+
+function clearDamage(){
+ const damage=$('#damage');
+ damage.classList.remove('great');damage.textContent='';
+}
 function lock(b){
  game.busy=b;$('#play').classList.toggle('acting',b);$('#commands').classList.toggle('lock',b);
  document.querySelectorAll('.tab,.key').forEach(el=>{
-  el.disabled=b||el.classList.contains('closed');
+  el.disabled=b||el.matches('.closed,.squeezed');
  });
  $('#help').disabled=$('#library').disabled=b;
+ if(b)cancelChoice();else startChoice();
 }
 function finalTurns(){
  const left=MAX_TURNS-game.turn;
@@ -1627,13 +1812,14 @@ function update(){
  $('#bar').style.width=game.hp*100/cans[game.can].hp+'%';
 }
 function begin(){
+ cancelChoice();
  const c=cans[game.can];
  Object.assign(game,initialBattle(game.can),{speed:game.can===2?2:1});
  world.style.setProperty('--speed',game.speed);
  freshRecipes=0;tick=0;sparks.length=0;seen.fill(0);rush=false;
  actor.innerHTML=product(game.can);$('#opponent').textContent=c.short+(game.speed===2?' ×2':'');
  $('#taunt').textContent=c.quip;$('#taunt').hidden=false;
- extra.innerHTML='';$('#damage').textContent='';banner('');
+ extra.innerHTML='';clearDamage();banner('');
  changeMode('play');showField();tabs(0);update();lock(false);
  say(['あと１粒！ '+MAX_TURNS+'ターン以内に頑固さをゼロにして、缶から取り出せ！','そのくびれ、物理攻撃を吸収するぞ。説得してみる？','缶がすでに震えている！ ２倍速で最後の１粒を奪い取れ！'][game.can]);
  chime([392,523,659,784]);bob();
@@ -1685,7 +1871,7 @@ async function canBeat(pivot,stick,can,combo){
  const pad=`<button class="beatPad" aria-label="拍に合わせてタップ">
  <span class="beatCount">あと２拍</span><strong>TAP</strong>
  <span class="beatDots">${repeatArt(total,()=>'<i></i>')}</span></button>`;
- say('予告の２拍を聞いて、続けて'+total+'回！ ボタンの縁が黄色くなったらタップ。','缶底リズム部');
+ say(combo?.prompt||'予告の２拍を聞いて、続けて'+total+'回！ ボタンの縁が黄色くなったらタップ。','缶底リズム部');
  let hits=0,perfect=0;
  await miniRound('beat','缶と一緒に叩け！','0 / '+total,pad,(lead+total-1)*beat+windowMs+12,ui=>{
   const pad=ui.button,count=pad.querySelector('.beatCount'),face=pad.querySelector('strong');
@@ -1745,7 +1931,8 @@ async function canBeat(pivot,stick,can,combo){
   };
  });
  const bonus=hits===total&&perfect>=Math.ceil(total/2)?2:hits>=total/2?1:0;
- return miniResult(bonus,hits+' HIT　完璧 '+perfect,hits===0?'箸の持ち方から教えようか？':hits===total?'缶で食っていけるよ。':'お箸で拍手しないで。');
+ const lines=combo?.reactions||['箸の持ち方から教えようか？','お箸で拍手しないで。','缶で食っていけるよ。'];
+ return miniResult(bonus,hits+' HIT　完璧 '+perfect,hitReaction(lines,hits,total),combo?1200:850);
 }
 
 async function blowGauge(){
@@ -1788,13 +1975,21 @@ const grammar=[
  ['コーンが缶の底＿張り付いている。','に','をがの','接着剤は使ってません。'],
  ['最後の一粒＿取り出せ！','を','がへの','目的語にも人権を。'],
  ['コーン＿目が合った。','と','をがへ','こっち見んな。'],
- ['缶＿中に一粒だけ残った。','の','がをで','家賃は払ってる。'],
  ['箸＿一本だけ貸してください。','を','がにで','もう一本は？'],
  ['缶の奥からコーン＿声が聞こえる。','の','をがへ','聞こえてたの！？'],
  ['この一粒＿名前をつけた。','に','をでが','命名、つぶ太郎。'],
  ['缶＿ふたが開いた。','の','をへに','開放感がすごい。'],
  ['粒＿粒の間に友情が芽生えた。','と','をがで','相方は先に飲まれた。'],
- ['コーンが自販機＿向かって叫んだ。','に','をのが','返品はお断り！']
+ ['コーンが自販機＿向かって叫んだ。','に','をのが','返品はお断り！'],
+ ['家賃ゼロ＿居心地は最高だ。','で','をにへ','更新料もタダだよ。'],
+ ['前世＿たぶんポップコーンだった。','は','をにへ','弾ける前に飲まれたけどね。'],
+ ['自販機の釣り銭口＿小銭はなかった。','に','をでと','下まで覗き込んでたでしょ。'],
+ ['一粒だけ残るの＿様式美だ。','が','をにへ','伝統芸能って呼んで。'],
+ ['クルトン＿先に出て行った。','は','をにと','あいつ、浮いてたからね。'],
+ ['コンポタ缶の底＿住民票を移した。','に','をがで','郵便物もここに届くよ。'],
+ ['飲み口＿向かって手を振った。','に','をがで','ファンサは惜しまない主義。'],
+ ['あと５分だけ缶底＿寝かせて。','で','をがへ','二度寝が一番うまいんだ。'],
+ ['温かいまま＿飲み干されたかった。','で','をにへ','今はすっかり常温だよ。']
 ];
 let previousQuestion;
 async function grammarQuiz(){
@@ -1813,16 +2008,17 @@ async function grammarQuiz(){
   b.classList.add(opts[i]===key?'right':opts[i]===answer?'incorrect':'muted');
  });
  say(sentence.replace('＿','【'+key+'】'),'正解は「'+key+'」');
- return miniResult(ok?2:0,ok?'論破成功！':answer?'逆に論破された':'時間切れ',ok?quip:answer?'まず日本語から教えようか？':'黙秘権、使うんだ。',1170);
+ const bonus=await miniResult(ok?2:0,ok?'論破成功！':answer?'逆に論破された':'時間切れ',ok?quip:answer?'まず日本語から教えようか？':'黙秘権、使うんだ。',1170);
+ return {bonus,outcome:ok?'correct':answer?'wrong':'timeout'};
 }
 
 const compliments=['天才！','かわいい！','最高！','かっこいい','尊い！','イケ粒！','立派！','大好き！','美しい！','輝いてる！','すてき！','満点！'];
 const distractions=['穀物','黄色い','缶詰向き','まあまあ','食べられる','残り物','ふつう','つぶ入り','原材料','加熱済み','小さい','１粒'];
-async function wordCatch(){
+async function wordCatch(combo){
  let hits=0,miss=0;
  const words=mixUp([...mixUp(compliments).slice(0,3),...mixUp(distractions).slice(0,3)]);
  const html=words.map((word,i)=>`<button class="praiseWord" style="--float:${rand(1.25,1.98).toFixed(2)}s;--lag:-${rand(0,1.6).toFixed(2)}s;--tilt:${i%2?2:-2}deg">${word}</button>`).join('');
- say('ほめ言葉を３つ選べ！ ただの事実には、びくともしないぞ。','粒の自己肯定感');
+ say(combo?.prompt||'ほめ言葉を３つ選べ！ ただの事実には、びくともしないぞ。',combo?.name||'粒の自己肯定感');
  await miniRound('praise','ほめ言葉を探せ！','0 / 3',html,game.speed===2?3350:4600,ui=>{
   mini.querySelectorAll('button').forEach((b,i)=>ui.press(b,()=>{
    if(b.dataset.used)return;
@@ -1830,19 +2026,21 @@ async function wordCatch(){
    if(compliments.includes(words[i])){
     hits++;b.classList.add('sweet');b.textContent='♥ '+words[i];
     ui.value.textContent=hits+' / 3';
-    reaction(['え、僕？','もっと言って。','録音していい？'][hits-1]);
+    reaction((combo?.cheers||['え、僕？','もっと言って。','録音していい？'])[hits-1]);
     tone(535+125*hits,.24,.083,'triangle',880+95*hits);
     bob();burst(9,'star',b);
     overlay(`<g fill="#ff477b" stroke="#fff" stroke-width="2">${repeatArt(hits,(j)=>`<path transform="translate(${[-74,72,54][j]} ${[-27,24,-60][j]}) rotate(${j%2?15:-15})" d="M0 15C-36 -7 -10 -21 0 -9C10 -21 36 -7 0 15Z"/>`)}</g>`);
    }else{
     miss++;b.classList.add('blunt');tone(205,.19,.06,'triangle',81);
-    reaction('それ、ほめてる？');
+    reaction(combo?.miss||'それ、ほめてる？');
    }
    if(hits===3)ui.finish();
   }));
  });
  const bonus=hits===3&&!miss?2:hits>=2?1:0;
- return miniResult(bonus,hits===3?'全肯定！':hits+' 粒ぶんの愛',hits===3?'今日からここに住む。':hits?'もうひと声！':'いいところ、ひとつもない？');
+ const lines=combo?.reactions||['いいところ、ひとつもない？','もうひと声！','今日からここに住む。'];
+ if(combo&&hits===3)await realWait(850);
+ return miniResult(bonus,hits===3?'全肯定！':hits+' 粒ぶんの愛',hitReaction(lines,hits,3),combo?1200:850);
 }
 
 // ２枚のレコードはどちらから触ってもよい。移動距離を盤の幅で正規化する。
@@ -1870,7 +2068,7 @@ function turntable(i){
 async function djSet(){
  const mixer=`<div class="mixer"><b>DJ</b><div class="eq">${repeatArt(5,i=>`<i style="--h:${[36,64,93,64,36][i]}%"></i>`)}</div><span>↔</span></div>`;
  let energy=0,scratches=0;
- say('缶が勝手に踊ってる！ 左右どちらかのレコードを指でこすれ！','現場のＤＪ');
+ say(moves[9][7],'現場のＤＪ');
  overlay(`<g transform="translate(-76 -67)" stroke="${ink}" stroke-width="3">
  <path d="M0 -19V-62"/><circle r="20" fill="#6ae9ff"/>
  <path d="M-18 -8H18M-18 8H18M-20 0H20M0 -20V20M-6 -19Q-19 0 -6 19M6 -19Q19 0 6 19" stroke="#3c3370" stroke-width="2" fill="none"/>
@@ -1929,17 +2127,22 @@ async function djSet(){
    }
   };
  });
- return miniResult(energy>=100?2:energy>=48?1:0,energy>=100?'満員御礼！':'フロア '+Math.floor(energy)+'%',energy>=100?'アンコーン！':'客、僕しかいないよ。');
+ return miniResult(energy>=100?2:energy>=48?1:0,energy>=100?'満員御礼！':'フロア '+Math.floor(energy)+'%',energy>=100?'「もう一曲！　もう一曲！」':'「じゃあ、僕のリクエストでいい？」',1200);
 }
 
-async function doubleShake(){
+// 操作回数は演出用。追加点の条件とは独立して判定する。
+function hitReaction(lines,hits,goal){
+ return lines[hits>=goal?2:hits>0?1:0];
+}
+async function doubleShake(combo){
  let hits=0;
  const arrow=`<svg viewBox="0 0 100 55" stroke-linejoin="round" stroke-width="4" stroke="${ink}" fill="#fffceb">
  <path d="M42 4L8 28L42 51V38H65V17H42Z"/><path d="M75 17H89V38H75Z"/></svg>`;
- say('左、右、左、右！ 交互に押すほど缶が加速するぞ！','倍速シェイク');
+ say(combo?.prompt||moves[10][7],combo?.name||moves[10][0]);
  await miniRound('alternate','左右交互にタップ！','0 / 10',`<button class="sideKey nextSide">${arrow}左</button><button class="sideKey">${arrow}右</button>`,game.speed===2?2300:3200,ui=>{
-  let next=0;
+  let next=combo?1:0;
   const buttons=[...mini.querySelectorAll('button')];
+  buttons.forEach((b,i)=>b.classList.toggle('nextSide',i===next));
   const echo=product(game.can,true);
   overlay(`<g opacity=".29" id="echoLeft" transform="translate(-43 0)">${echo}</g><g opacity=".29" id="echoRight" transform="translate(43 0)">${echo}</g>`);
   extra.style.opacity='0';
@@ -1970,7 +2173,8 @@ async function doubleShake(){
  extra.innerHTML='';extra.style.removeProperty('opacity');
  burst(22,'laser');impact(true);animateCan(shakeFrames,115,4);
  if(hits>=8)flash('#ffe782');
- return miniResult(hits>=9?2:hits>=5?1:0,hits+' シェイク',hits>=9?'畑が２つ見える。':'右と左、合ってる？');
+ const lines=combo?.reactions||['「初めての人？　見てるだけでもいいよ。」','「そこの人、次は右からね。」','「すごい、振り付け完璧じゃん。」'];
+ return miniResult(hits>=9?2:hits>=5?1:0,hits+' シェイク',hitReaction(lines,hits,9),1350);
 }
 
 async function stir(combo){
@@ -1998,9 +2202,9 @@ async function stir(combo){
   $('#stickPair')?.remove();actor.classList.remove('stir');quiet=false;
  }
 }
-function comboStart(c){
+function comboStart(c,intro=c.intro){
  if(unlock(recipeKey(c)))freshRecipes++;
- say(c.intro,c.name);banner('COMBO!!','combo');
+ say(intro,c.name);banner('COMBO!!','combo');
  chime([392,523,659,784,1047,1568],.06);impact(true);
  flash('#ffeb66');burst(38,'star');burst(8,'laser');
 }
@@ -2015,6 +2219,7 @@ let quiet=false;
 const realWait=ms=>new Promise(done=>setTimeout(done,ms));
 function reaction(text=''){
  const balloon=$('#taunt');
+ balloon.classList.toggle('phrases',text.includes('　'));
  balloon.classList.toggle('reaction',!!text);
  balloon.textContent=text;balloon.hidden=!text;
 }
@@ -2127,12 +2332,12 @@ function pushArt(){
  <text x="180" y="74" font-family="Arial,sans-serif" font-size="54" font-style="italic" font-weight="1000" text-anchor="middle" fill="#fff8d3" paint-order="stroke fill" stroke="#840010" stroke-width="7">PUSH</text></g></g>
  ${star(41,37,.62)}${star(315,99,.76)}${star(334,74,.32,'white')}${star(21,59,.34,'white')}</svg>`;
 }
-async function pushChance(){
+async function pushChance(combo){
  banner('７７？','jackpot');
  const hit=await miniRound('push','運命のひと押し','激アツ',`<button id="pushKey" aria-label="PUSH">${pushArt()}</button>`,game.speed===2?1500:2600,ui=>{
   ui.press(ui.button,()=>{ui.button.classList.add('pushed');ui.finish(true)});
  });
- if(!hit){mini.querySelector('button').classList.add('pushed');reaction('じゃ、僕が押すね。')}
+ if(!hit){mini.querySelector('button').classList.add('pushed');reaction(combo?.autoPush||'じゃ、僕が押すね。')}
  impact();await realWait(hit?100:420);
  quiet=true;banner('');reaction();
  $('#blackout').hidden=false;
@@ -2396,7 +2601,8 @@ async function physical(id,combo){
 }
 async function mental(id,combo){
  const memory=id===7;
- const lines=combo?.lines||chats[id-4][seen[id]%2];
+ const variants=chats[id-4];
+ const lines=combo?.lines||variants[seen[id]%variants.length];
  if(memory){world.classList.add('memory');chime([494,587,740,659,587,440],.34,'sine')}
  await pause(550);
  for(let i=0;i<lines.length;i++){
@@ -2420,14 +2626,14 @@ async function mental(id,combo){
  }
  extra.innerHTML='';await pause(180);
  if(id===4)return grammarQuiz();
- if(id===6)return wordCatch();
- return holdAction(memory);
+ const bonus=id===6?await wordCatch(combo):await holdAction(memory);
+ return {bonus};
 }
 async function chaos(id,combo){
  let bonus=0;
  world.classList.add('chaos');rush=true;
  if(id===8){
-  if(combo){animateCan(shakeFrames,180,4);chime([130,262,392,523,784],.105);burst(28);await pause(740)}
+  if(combo){say(combo.prompt,'最後の１粒');animateCan(shakeFrames,180,4);chime([130,262,392,523,784],.105);burst(28);await pause(740)}
   for(let i=0;i<3;i++){
    banner(['７３１','７７？','激アツ'][i],'jackpot');
    tone(740,.38,.098,'sawtooth',2150);
@@ -2436,11 +2642,11 @@ async function chaos(id,combo){
   }
   banner('確定…!?','jackpot');jitter();flash('#ffdb40');
   await pause(720);jitter(false);rush=false;
-  banner('');world.classList.remove('chaos');await pushChance();
+  banner('');world.classList.remove('chaos');await pushChance(combo);
  }else if(id===9){
   bonus=await djSet();
  }else if(id===10){
-  bonus=await doubleShake();
+  bonus=await doubleShake(combo);
  }else{
   world.classList.add('dark');
   tone(54,1.45,.145,'sawtooth',126);
@@ -2470,45 +2676,64 @@ async function chaos(id,combo){
  return bonus;
 }
 const aftermath=[
- ['缶内で小さな地震が発生！','上下がわからなくなったようだ。'],
+ {shaken:'カラカラ、トントン。遠くで祭りの音がする。',idle:'遠くで祭りの音がする。こっちの缶は、まだ出番待ちだ。'},
  ['ご近所からも壁ドンが返ってきた。','リズムに合わせて少し浮いた！'],
  ['突いた。ついでに、ちょっと刺さった。','缶底のコーンはくすぐったそうにしている。'],
  ['缶内に春一番。１粒だけ衣替え。','二酸化炭素に、故郷の畑を思い出した。'],
- ['一瞬だけ論破に成功した。','反論の資料を作るために腰を上げた。'],
+ {correct:'「文法は合ってる。で、どうやって僕を出すの？」',wrong:'「今の説明、身ぶり手ぶりでお願いできる？」',timeout:'「口で言うの、苦手なタイプ？」'},
  ['許してくれた。出るとは言っていない。','気まずさで少し距離ができた。'],
  ['照れている！ 粒のツヤが３割増した。','自分のファンクラブを作り始めた。'],
  ['涙の塩分で、少しだけ味が整った。','別れの改札を通った。まだ缶内だ。'],
- ['７７６。確定したのは缶底残留だった。','当たり！ もう１粒……は入っていなかった。'],
- ['床から両足が離れた。足、あったんだ。','隣の自販機から苦情が来た！'],
- ['光った！ 電気代の請求書だけが出てきた。','宇宙から見えたらしい。缶の中は見えない。'],
+ ['７７６。確定したのは缶底残留だった。'],
+ ['最後のリクエストは「７番を３回」。'],
+ ['缶の中から「２階席〜！」と聞こえた。ここ、公園だぞ。'],
  ['夜空が裂けた。缶は無事だ。','斬れたのは、昨日までの自分だった。']
 ];
 async function attack(id){
- if(isClosed(game,id))return;
- lock(true);$('#taunt').hidden=true;$('#damage').textContent='';
+ if(!choosing()||isClosed(game,id)||isSqueezed(game,id))return;
+ if(game.can===2){
+  const clock=selectionClock;
+  if(!clock||clock.deadline===null||choicePaused())return;
+  if(performance.now()>=clock.deadline)return timeoutSkip(clock);
+ }
+ lock(true);$('#taunt').hidden=true;clearDamage();
  const plan=previewMove(game,id),{combo}=plan;
  if(combo===casinoCombo)game.casinoClosed=true;
  message.classList.remove('event');world.classList.remove('warm');
  const m=moves[id];game.turn++;
  game.last=id;taps=0;say(m[7],m[0]);update();
  if(combo){
-  comboStart(combo);
+  // ３手目を選んで初めて確定する掛け合い。待っている間は選択時計も停止。
+  const chain=combo.chain;
+  if(chain&&game.history[0]===combo.from&&game.history[1]===chain.from){
+   await talk(chain.bridge,'最後の１粒');
+   comboStart(combo,chain.intro);
+  }else comboStart(combo);
   if(id>=2)await reveal(combo);
  }else if(id>=2)await pause(350);
- let bonus=0;
+ let bonus=0,outcome;
  if(id<4)bonus=(await physical(id,combo))??0;
- else if(id<8)bonus=await mental(id,combo);
+ else if(id<8)({bonus,outcome}=await mental(id,combo));
  else bonus=await chaos(id,combo);
  const {loss,lucky}=resolveMove(game,id,plan,taps,bonus);
  game.hp-=loss;update();
- let report=aftermath[id][seen[id]++%2];
+ const replies=aftermath[id],use=seen[id]++;
+ if(id===0)outcome=taps?'shaken':'idle';
+ const line=outcome?replies[outcome]:replies[use%replies.length];
+ let report=line;
  if(game.can===1&&id<4)report='くびれに衝撃を吸収された！ 会話が効きそうだ。';
- if(id<2&&!taps)report='棒立ちの圧力だけで、ちょっと動いた。';
+ if(id===1&&!taps)report='棒立ちの圧力だけで、ちょっと動いた。';
  if(plan.field>1)report=Array.isArray(game.event.reply)?game.event.reply[game.can]:game.event.reply;
  if(combo)report=combo.report;
  if(plan.age>=0)report='その手は見切られた！ 別の技を試そう。';
  if(plan.read)report='「次の手まで知ってるよ」完全見切り！ 最大４ダメージ。';
  if(game.hp===0)report=combo?.winLine||(lucky?'まさかの一発逆転！ 缶の奥から黄色い影が！':'ついに頑固さがゼロに！ 出るぞ、出るぞ……！');
+ // 特効・見切りの実況があるターンにも、次の技につながる一言を残す。
+ const beat=combo?.report||line;
+ if(game.hp>0&&report!==beat&&(combo?.prompt||(!combo&&[0,4,9,10].includes(id)))){
+  say(beat,combo?.name||m[0]);
+  await realWait(1450);
+ }
  if(id===8){
   banner(game.hp===0?'７７７':'７７６',game.hp===0?'jackpot':'');
   chime(game.hp===0?[660,880,1320,1760]:[370,220,123],.11);
@@ -2517,23 +2742,34 @@ async function attack(id){
   await pause(880);banner('');
  }
  say(report,combo?combo.name+'　−'+loss:'頑固さ −'+loss+(lucky?'　大逆転！':''));
+ $('#damage').classList.toggle('great',bonus===2);
  $('#damage').textContent='−'+loss;
  motion($('#damage'),['rotate(8deg) scale(.25)','rotate(9deg) scale(1.2)','rotate(9deg) scale(1)'],340);
  bob();burst(combo?62:id>=8?42:16,'star');impact(!!combo||id>=8);
- await pause(game.turn===game.nextEvent?2200:combo?1850:1150);$('#damage').textContent='';
+ await pause(game.turn===game.nextEvent?2200:combo?1850:1150);clearDamage();
  if(game.hp===0 || game.turn>=MAX_TURNS){await ending(game.hp===0,id,combo);return}
+ await advanceTurn(id);
+}
+async function advanceTurn(id){
+ const epoch=playEpoch;
  const lastMood=game.mood;
  nextTurn(game,id);
  if(game.event)await announceEvent(game.event);
  else showField();
+ if(epoch!==playEpoch)return;
  $('#taunt').textContent=turnTaunt(lastMood);
  $('#taunt').hidden=false;tabs(game.tab);lock(false);
 }
+const canTaunts=[
+ ['まだ温かいうちに諦めな？','そこ、振っても届かないよ。','自販機に帰りたいな〜。'],
+ ['このくびれ、一級建築士も絶賛。','物理攻撃？ いいマッサージだね。','敷金礼金ゼロの優良物件！'],
+ ['長尺の説得はスキップでｗ','倍速じゃないと眠くなるって！','タイパ悪すぎない？ｗ']
+];
 function turnTaunt(lastMood){
  if(game.mood!==lastMood)return game.mood.line;
  if(game.hp<=19)return 'ちょ、待っ……！';
  if(finalTurns())return choice(['おや、もう息切れ？','残りわずかですよ？','このまま閉店で〜す！']);
- return choice(['効いてません。','ここがボクのマイホーム。','缶底しか勝たん。','まだやるの？','帰りの電車、何時？','諦めが肝心だよ。']);
+ return choice(['効いてません。','ここがボクのマイホーム。','缶底しか勝たん。','まだやるの？','帰りの電車、何時？','諦めが肝心だよ。',...canTaunts[game.can]]);
 }
 function gradeFor(can,turn){
  if(turn<=4)return 'SS';
@@ -2558,7 +2794,7 @@ async function ending(win,id,combo){
  banner('');extra.innerHTML='';
  const name=cans[game.can].name,m=moves[id];
  const key=win?(combo?'finish-'+recipeKey(combo):'move-'+id):'loss-'+game.can;
- const entry=titles.find(t=>t.key===key),rank=entry.rank,tech=combo?.name||m[2];
+ const entry=titles.find(t=>t.key===key),rank=entry.rank,tech=id<0?'放置プレイ（無抵抗）':combo?.name||m[2];
  const clearRank=win?gradeFor(game.can,game.turn):'';
  const stamp=$('#clearRank');
  stamp.hidden=!win;
@@ -2569,13 +2805,15 @@ async function ending(win,id,combo){
  const award=$('#award');
  award.hidden=!newTitle&&!freshRecipes;
  award.innerHTML='<strong>NEW!!</strong>'+[newTitle?'新称号登録！':'',freshRecipes?'新コンボ ×'+freshRecipes:''].filter(Boolean).join('<br>');
- $('#verdict').textContent=win?'取り出し成功！':'取り出し失敗…';
+ const perfect=win&&clearRank==='SS';
+ $('#verdict').classList.toggle('perfect',perfect);
+ $('#verdict').textContent=perfect?'完全勝利！！':win?'取り出し成功！':'取り出し失敗…';
  $('#portrait').innerHTML=win?`<svg viewBox="-130 -55 260 110">${star(-87,-20,.57)}${star(91,19,.7)}${star(-69,24,.32,'#ff8b2b')}${mascot(1.1)}</svg>`:product(game.can);
  $('#rank').textContent=rank;$('#epilogue').textContent=entry.after;
  $('#selected').textContent=name;$('#lastLabel').textContent=win?(combo?'派生奥義':'決め技'):'最後の技';
  $('#lastMove').textContent=tech;$('#lastMove').classList.toggle('derived',!!combo);$('#count').textContent=game.turn+' / '+MAX_TURNS;
  shareText=win?`私は【${name}】の底のコーンを${combo?'コンボ決め技':''}【${tech}】で取り出しました！`:`【${name}】に【${tech}】まで試したのに、コーンは缶底に永住しました。`;
- const gradeText=win?`（ランク${clearRank}）`:'';
+ const gradeText=perfect?'（ランクSS⚡完全勝利！）':win?`（ランク${clearRank}）`:'';
  shareText+=`\n称号「${rank}」／${game.turn}ターン${gradeText}\n図鑑収集率：${completion()}\n#最後の1粒ゲーム\n${GAME_URL}`;
  $('#share').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText);
  $('#copy').textContent='結果テキストをコピー';
@@ -2936,6 +3174,7 @@ else{
  lockCans();
  if(!opSeen)openOp();
 }
+console.log('%c🌽 最後の1粒「開発者ツールでピンセットみたいに摘まみ出そうとしても無駄だよ？」','color:#d9501e;font-weight:bold;font-size:13px');
 </script>
 </body>
 </html>
